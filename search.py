@@ -1,0 +1,56 @@
+
+flight1 = {
+    "origin": "TAS",
+    "destination": "IST",
+    "date": "2026-12-25",
+    "airline": "Uzbekistan Airways",
+    "departure_time": "09:05",
+    "arrival_time": "14:30",
+    "price": 250
+}
+
+flight2 = {
+    "origin": "TAS",
+    "destination": "ICN",
+    "date": "2026-12-25",
+    "airline": "Turkish Airlines",
+    "departure_time": "10:10",
+    "arrival_time": "15:30",
+    "price": 300
+}
+
+flight3 = {
+    "origin": "TAS",
+    "destination": "IST",
+    "date": "2026-12-26",
+    "airline": "Air China",
+    "departure_time": "16:10",
+    "arrival_time": "22:30",
+    "price": 350
+}
+
+flight4 = {
+    "origin": "TAS",
+    "destination": "IST",
+    "date": "2026-12-25",
+    "airline": "American Airlines",
+    "departure_time": "14:10",
+    "arrival_time": "17:30",
+    "price": 170
+}
+
+
+flights = [flight1, flight2, flight3, flight4]
+
+def search_flights(flights, origin, destination, date, sorting_by = "price"):
+    valid_fields = ["price", "departure_time", "arrival_time"]
+    if sorting_by not in valid_fields:
+        raise ValueError(f"sorting_by must be one of {valid_fields}, got '{sorting_by}'")
+    results = []
+    for flight in flights:
+        if origin == flight["origin"] and destination == flight["destination"] and date == flight["date"]:
+            results.append(flight)
+
+    sorted_list = sorted(results, key=lambda flight: flight[sorting_by])
+           
+    return sorted_list

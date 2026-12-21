@@ -1,0 +1,24 @@
+from flask import Flask, request, render_template
+from search import flights, search_flights  
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    return render_template("index.html")
+
+
+@app.route("/search")
+def find_flight():
+    origin = request.args.get("origin")
+    destination = request.args.get("destination")
+    date = request.args.get("date")
+    sort_by = request.args.get("sort_by", "price")
+    try:
+        results = search_flights(flights, origin, destination, date, sorting_by=sort_by)
+    except ValueError:
+        return render_template("results.html", results=[], error="Invalid sort option."), 400
+    return render_template("results.html", results=results)
+
+if __name__ == "__main__":
+    app.run(debug=True)
