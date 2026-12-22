@@ -1,5 +1,5 @@
 from flask import Flask, request, render_template
-from search import flights, search_flights  
+from search import flights, search_flights, to_airport_code 
 
 app = Flask(__name__)
 
@@ -10,8 +10,10 @@ def hello():
 
 @app.route("/search")
 def find_flight():
-    origin = request.args.get("origin")
-    destination = request.args.get("destination")
+    origin = request.args.get("origin", "")
+    destination = request.args.get("destination", "")
+    origin = to_airport_code(origin)
+    destination = to_airport_code(destination)
     date = request.args.get("date")
     sort_by = request.args.get("sort_by", "price")
     try:

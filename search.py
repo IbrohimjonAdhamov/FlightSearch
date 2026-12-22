@@ -42,6 +42,22 @@ flight4 = {
 
 flights = [flight1, flight2, flight3, flight4]
 
+CITY_TO_CODE = {
+    "tashkent": "TAS",
+    "istanbul": "IST",
+    "seoul": "ICN"
+}
+
+def to_airport_code(text):
+    cleaned_text = text.strip().lower()
+    code = CITY_TO_CODE.get(cleaned_text)
+    if code:
+        return code
+    return cleaned_text.upper()
+
+
+
+
 def search_flights(flights, origin, destination, date, sorting_by = "price"):
     valid_fields = ["price", "departure_time", "arrival_time"]
     if sorting_by not in valid_fields:
