@@ -1,0 +1,2245 @@
+{
+  "origin": "TAS",
+  "destination": "IST",
+  "departure_date": "2027-01-20",
+  "itineraries": [
+    {
+      "price": {
+        "amount": 193.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "1e62e2d6950962cb0813ff7921cd67fc",
+      "outbound": {
+        "carrier": "Centrum Air",
+        "duration_minutes": 335,
+        "segments": [
+          {
+            "marketing_carrier_code": "C6",
+            "marketing_carrier_name": "Centrum Air",
+            "flight_number": "301",
+            "operating_carrier_code": "C6",
+            "operating_carrier_name": "Centrum Air",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T10:55:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T05:55:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T14:30:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T11:30:00Z",
+            "duration_minutes": 335,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 207.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "0040ec8a551bb1aba27a4183ff69d1b5",
+      "outbound": {
+        "carrier": "Uzbekistan Airways",
+        "duration_minutes": 320,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "271",
+            "operating_carrier_code": "HY",
+            "operating_carrier_name": "Uzbekistan Airways",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T07:40:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T02:40:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T11:00:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T08:00:00Z",
+            "duration_minutes": 320,
+            "aircraft": "Boeing 767-300"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 207.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "433560776d7d65fd3f1a1c63b4cba2d2",
+      "outbound": {
+        "carrier": "Uzbekistan Airways",
+        "duration_minutes": 320,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "273",
+            "operating_carrier_code": "HY",
+            "operating_carrier_name": "Uzbekistan Airways",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T16:50:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T11:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T20:10:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T17:10:00Z",
+            "duration_minutes": 320,
+            "aircraft": "Boeing 787-9 Dreamliner"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 218.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "883a131bd1560275040ccb7b76c35171",
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 325,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "marketing_carrier_name": "Turkish Airlines",
+            "flight_number": "371",
+            "operating_carrier_code": "TK",
+            "operating_carrier_name": "Turkish Airlines",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T04:05:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T23:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T07:30:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T04:30:00Z",
+            "duration_minutes": 325,
+            "aircraft": "Airbus A330-300"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 218.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "f625933bf63963e223e12d622790ce07",
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 335,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "marketing_carrier_name": "Turkish Airlines",
+            "flight_number": "363",
+            "operating_carrier_code": "TK",
+            "operating_carrier_name": "Turkish Airlines",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T00:40:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T19:40:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T04:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T01:15:00Z",
+            "duration_minutes": 335,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 250.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "116f3aee0f3b2e0516c7f77c390290ec",
+      "outbound": {
+        "carrier": "Azerbaijan Airlines",
+        "duration_minutes": 625,
+        "segments": [
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "532",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:30:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:30:00Z",
+            "arrival_airport": "GYD",
+            "arrival_time_local": "2027-01-20T05:20:00",
+            "arrival_timezone": "Asia/Baku",
+            "arrival_time_utc": "2027-01-20T01:20:00Z",
+            "duration_minutes": 170,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "75",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "GYD",
+            "departure_time_local": "2027-01-20T09:40:00",
+            "departure_timezone": "Asia/Baku",
+            "departure_time_utc": "2027-01-20T05:40:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T11:55:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T08:55:00Z",
+            "duration_minutes": 195,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 250.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "1c0d4eec3ab381555f93d5e4677085f1",
+      "outbound": {
+        "carrier": "Azerbaijan Airlines",
+        "duration_minutes": 695,
+        "segments": [
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "532",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:30:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:30:00Z",
+            "arrival_airport": "GYD",
+            "arrival_time_local": "2027-01-20T05:20:00",
+            "arrival_timezone": "Asia/Baku",
+            "arrival_time_utc": "2027-01-20T01:20:00Z",
+            "duration_minutes": 170,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "175",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "GYD",
+            "departure_time_local": "2027-01-20T10:50:00",
+            "departure_timezone": "Asia/Baku",
+            "departure_time_utc": "2027-01-20T06:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T13:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T10:05:00Z",
+            "duration_minutes": 195,
+            "aircraft": "Airbus"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 250.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "aaa85656ad980b5db9dd7e6b9c9e6aab",
+      "outbound": {
+        "carrier": "Azerbaijan Airlines",
+        "duration_minutes": 1195,
+        "segments": [
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "532",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:30:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:30:00Z",
+            "arrival_airport": "GYD",
+            "arrival_time_local": "2027-01-20T05:20:00",
+            "arrival_timezone": "Asia/Baku",
+            "arrival_time_utc": "2027-01-20T01:20:00Z",
+            "duration_minutes": 170,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "J2",
+            "marketing_carrier_name": "Azerbaijan Airlines",
+            "flight_number": "77",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "GYD",
+            "departure_time_local": "2027-01-20T19:00:00",
+            "departure_timezone": "Asia/Baku",
+            "departure_time_utc": "2027-01-20T15:00:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T21:25:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T18:25:00Z",
+            "duration_minutes": 205,
+            "aircraft": "Airbus"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 255.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "9a88aa414b204ebd3d42336fd7c3e093",
+      "outbound": {
+        "carrier": "Qanot Sharq",
+        "duration_minutes": 320,
+        "segments": [
+          {
+            "marketing_carrier_code": "HH",
+            "marketing_carrier_name": "Qanot Sharq",
+            "flight_number": "575",
+            "operating_carrier_code": "HH",
+            "operating_carrier_name": "Qanot Sharq",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T05:05:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T00:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T08:25:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T05:25:00Z",
+            "duration_minutes": 320,
+            "aircraft": "Airbus A321-100/200"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "7cf768a518c341a6ae3cb1750b9cbe24",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "621",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T10:10:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T05:10:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T12:00:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T07:00:00Z",
+            "duration_minutes": 110,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "acde72fe5796cb3a585988e45e7d9813",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "623",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T07:45:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T02:45:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T09:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T04:45:00Z",
+            "duration_minutes": 120,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "195288eb648fb365ae13fc9f568b30ca",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "641",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T12:40:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T07:40:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T14:25:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T09:25:00Z",
+            "duration_minutes": 105,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "866af9dadfe69df7beb863dcd48209b8",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "651",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T05:40:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T00:40:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T07:40:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T02:40:00Z",
+            "duration_minutes": 120,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "ac6b64f808983354b4486fe4fe4ac89d",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "851",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T06:50:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T01:50:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T08:50:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T03:50:00Z",
+            "duration_minutes": 120,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "d5ad76dd3ab15cd19f3e103057cd3038",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "853",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T11:45:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T06:45:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T13:40:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-21T08:40:00Z",
+            "duration_minutes": 115,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "095741139fe317e4dab3659b85f7f28e",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "855",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T19:25:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T14:25:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-20T21:15:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T16:15:00Z",
+            "duration_minutes": 110,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "0c437a5bda20541acd9baa5cc57c5f1f",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "955",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T23:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T18:05:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-21T01:05:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T20:05:00Z",
+            "duration_minutes": 120,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "440169ea9248b06abe7c9401da696624",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "991",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T17:40:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T12:40:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-20T19:40:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T14:40:00Z",
+            "duration_minutes": 120,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "030caa27b2f06af401f6d5a47dd03cf4",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "993",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T20:40:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T15:40:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-20T22:35:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T17:35:00Z",
+            "duration_minutes": 115,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 278.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "6064b5540342d27127483f38608a33eb",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 2035,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "995",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T16:25:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T11:25:00Z",
+            "arrival_airport": "NQZ",
+            "arrival_time_local": "2027-01-20T18:20:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T13:20:00Z",
+            "duration_minutes": 115,
+            "aircraft": "Airbus A321-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "917",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "NQZ",
+            "departure_time_local": "2027-01-21T17:05:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T12:05:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T21:05:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T18:05:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 287.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "bb6e88f102f691c5dc30f7532641404f",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 1450,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "913",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T07:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-21T02:00:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T11:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T08:20:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 307.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 2
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "2f90bbea3cf87eb8416ecf97990d4b64",
+      "outbound": {
+        "carrier": "Air Astana",
+        "duration_minutes": 610,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "911",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-20T16:50:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T11:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T21:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T18:20:00Z",
+            "duration_minutes": 390,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 314.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "eb6bd0240cf0d902a9370d2917f137ba",
+      "outbound": {
+        "carrier": "Etihad Airways",
+        "duration_minutes": 675,
+        "segments": [
+          {
+            "marketing_carrier_code": "EY",
+            "marketing_carrier_name": "Etihad Airways",
+            "flight_number": "831",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:35:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:35:00Z",
+            "arrival_airport": "AUH",
+            "arrival_time_local": "2027-01-20T06:35:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T02:35:00Z",
+            "duration_minutes": 240,
+            "aircraft": "Airbus A320neo"
+          },
+          {
+            "marketing_carrier_code": "EY",
+            "marketing_carrier_name": "Etihad Airways",
+            "flight_number": "541",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "AUH",
+            "departure_time_local": "2027-01-20T08:45:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T04:45:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T12:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T09:50:00Z",
+            "duration_minutes": 305,
+            "aircraft": "Airbus A321-100/200"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 322.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "bb3d8c4dba51fd870c3981aa1133fa71",
+      "outbound": {
+        "carrier": "Air Arabia",
+        "duration_minutes": 960,
+        "segments": [
+          {
+            "marketing_carrier_code": "G9",
+            "marketing_carrier_name": "Air Arabia",
+            "flight_number": "271",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:50:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:50:00Z",
+            "arrival_airport": "SHJ",
+            "arrival_time_local": "2027-01-20T07:25:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T03:25:00Z",
+            "duration_minutes": 275,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "G9",
+            "marketing_carrier_name": "Air Arabia",
+            "flight_number": "287",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "SHJ",
+            "departure_time_local": "2027-01-20T13:40:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T09:40:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T17:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T14:50:00Z",
+            "duration_minutes": 310,
+            "aircraft": "Airbus A320neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 326.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "80a0a9bddfa709a39f755a633e7a8c25",
+      "outbound": {
+        "carrier": "Air Arabia",
+        "duration_minutes": 690,
+        "segments": [
+          {
+            "marketing_carrier_code": "G9",
+            "marketing_carrier_name": "Air Arabia",
+            "flight_number": "271",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T03:50:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T22:50:00Z",
+            "arrival_airport": "SHJ",
+            "arrival_time_local": "2027-01-20T07:25:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T03:25:00Z",
+            "duration_minutes": 275,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "G9",
+            "marketing_carrier_name": "Air Arabia",
+            "flight_number": "321",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "SHJ",
+            "departure_time_local": "2027-01-20T09:10:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T05:10:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T13:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T10:20:00Z",
+            "duration_minutes": 310,
+            "aircraft": "Airbus A320-100/200"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 458.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "0ae573ebc861bc8e4dfc8502a40615d4",
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 330,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "marketing_carrier_name": "Turkish Airlines",
+            "flight_number": "369",
+            "operating_carrier_code": "TK",
+            "operating_carrier_name": "Turkish Airlines",
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T09:55:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T04:55:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T13:25:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T10:25:00Z",
+            "duration_minutes": 330,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 460.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "8d40e97d47a7567508516bee76d47d7e",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1060,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "765",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T20:40:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T15:40:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T22:10:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T17:10:00Z",
+            "duration_minutes": 90,
+            "aircraft": "Airbus A320neo"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "239",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T07:35:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T04:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T12:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T09:20:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 777-300ER"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 460.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "2151b4aa95244080a58a9a09b33d8500",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1405,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "763",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T14:55:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T09:55:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T16:25:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T11:25:00Z",
+            "duration_minutes": 90,
+            "aircraft": "Airbus A320 (sharklets)"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "239",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T07:35:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T04:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T12:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T09:20:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 777-300ER"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 460.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "857923c6f1d81d75c580f47daa1599be",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1440,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "765",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T20:40:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T15:40:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T22:10:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T17:10:00Z",
+            "duration_minutes": 90,
+            "aircraft": "Airbus A320neo"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "245",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T13:55:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T10:55:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T18:40:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T15:40:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Airbus A350-900"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 460.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "caf9a7c1c3e5603ffd2086b920e0fce4",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1785,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "763",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T14:55:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T09:55:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T16:25:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T11:25:00Z",
+            "duration_minutes": 90,
+            "aircraft": "Airbus A320 (sharklets)"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "245",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T13:55:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T10:55:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T18:40:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T15:40:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Airbus A350-900"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 462.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "d3579e8055a6d68f210974d242f66192",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1805,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "761",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T08:15:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T03:15:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T09:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T04:45:00Z",
+            "duration_minutes": 90,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "239",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T07:35:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T04:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T12:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T09:20:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 777-300ER"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 464.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "45542234ecd7c93ecacad596222989f3",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1510,
+        "segments": [
+          {
+            "marketing_carrier_code": "KC",
+            "marketing_carrier_name": "Air Astana",
+            "flight_number": "128",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T13:10:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T08:10:00Z",
+            "arrival_airport": "ALA",
+            "arrival_time_local": "2027-01-20T14:45:00",
+            "arrival_timezone": "Asia/Almaty",
+            "arrival_time_utc": "2027-01-20T09:45:00Z",
+            "duration_minutes": 95,
+            "aircraft": "Airbus A320-100/200"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "390",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "ALA",
+            "departure_time_local": "2027-01-21T03:00:00",
+            "departure_timezone": "Asia/Almaty",
+            "departure_time_utc": "2027-01-20T22:00:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-21T06:40:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-21T03:40:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 787-8 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "239",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T07:35:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T04:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T12:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T09:20:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 777-300ER"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 561.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "664eddf23daa32e647510cef45ad639e",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 935,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1402",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T11:20:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T06:20:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T15:00:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T11:00:00Z",
+            "duration_minutes": 280,
+            "aircraft": "Boeing 737-200"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "755",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-20T20:35:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T16:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T00:55:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T21:55:00Z",
+            "duration_minutes": 320,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 562.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "carry_on": 1,
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "1bc93b7141f221cbcb625b5a024213f3",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 1630,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1946",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T16:25:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T11:25:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T20:10:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T16:10:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737-800 (winglets)"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "727",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-21T13:20:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-21T09:20:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T17:35:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T14:35:00Z",
+            "duration_minutes": 315,
+            "aircraft": "Boeing 737-800 (winglets)"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 562.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "carry_on": 1,
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "6af2ad2eca29869162eaddb141122301",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 1935,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1402",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T11:20:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T06:20:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T15:00:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T11:00:00Z",
+            "duration_minutes": 280,
+            "aircraft": "Boeing 737 MAX 8"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "727",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-21T13:20:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-21T09:20:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T17:35:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T14:35:00Z",
+            "duration_minutes": 315,
+            "aircraft": "Boeing 737-800 (winglets)"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 602.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 1
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "262d18da2b4e76e6dde238ddcff9eb2a",
+      "outbound": {
+        "carrier": "Multiple airlines",
+        "duration_minutes": 1845,
+        "segments": [
+          {
+            "marketing_carrier_code": "HY",
+            "marketing_carrier_name": "Uzbekistan Airways",
+            "flight_number": "333",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T07:35:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-20T02:35:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T11:00:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T07:00:00Z",
+            "duration_minutes": 265,
+            "aircraft": "Boeing 787-9 Dreamliner"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "1019",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-20T22:50:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T18:50:00Z",
+            "arrival_airport": "DOH",
+            "arrival_time_local": "2027-01-20T23:05:00",
+            "arrival_timezone": "Asia/Qatar",
+            "arrival_time_utc": "2027-01-20T20:05:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Boeing 777-300ER"
+          },
+          {
+            "marketing_carrier_code": "QR",
+            "marketing_carrier_name": "Qatar Airways",
+            "flight_number": "239",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DOH",
+            "departure_time_local": "2027-01-21T07:35:00",
+            "departure_timezone": "Asia/Qatar",
+            "departure_time_utc": "2027-01-21T04:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T12:20:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T09:20:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 777-300ER"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 750.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "53efaa69285599c5e613199532a73f34",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 935,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1942",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T04:00:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T23:00:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T07:35:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T03:35:00Z",
+            "duration_minutes": 275,
+            "aircraft": "Boeing 737-200"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "727",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-20T13:20:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T09:20:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-20T17:35:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T14:35:00Z",
+            "duration_minutes": 315,
+            "aircraft": "Boeing 737 700 Mixed Config"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 750.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "carry_on": 1,
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "29ed512410c3abce4421ff8775c1da5f",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 1375,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1942",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T04:00:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T23:00:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T07:35:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T03:35:00Z",
+            "duration_minutes": 275,
+            "aircraft": "Boeing 737 MAX 8"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "755",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-20T20:35:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-20T16:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T00:55:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-20T21:55:00Z",
+            "duration_minutes": 320,
+            "aircraft": "Boeing 737 MAX 8"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 750.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "bags": {
+        "carry_on": 1,
+        "checked": 0
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "53a62a165f73135ab9f33002045d4f25",
+      "outbound": {
+        "carrier": "flydubai",
+        "duration_minutes": 2375,
+        "segments": [
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "1942",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "TAS",
+            "departure_time_local": "2027-01-20T04:00:00",
+            "departure_timezone": "Asia/Tashkent",
+            "departure_time_utc": "2027-01-19T23:00:00Z",
+            "arrival_airport": "DXB",
+            "arrival_time_local": "2027-01-20T07:35:00",
+            "arrival_timezone": "Asia/Dubai",
+            "arrival_time_utc": "2027-01-20T03:35:00Z",
+            "duration_minutes": 275,
+            "aircraft": "Boeing 737 MAX 8"
+          },
+          {
+            "marketing_carrier_code": "FZ",
+            "marketing_carrier_name": "flydubai",
+            "flight_number": "727",
+            "operating_carrier_code": null,
+            "operating_carrier_name": null,
+            "departure_airport": "DXB",
+            "departure_time_local": "2027-01-21T13:20:00",
+            "departure_timezone": "Asia/Dubai",
+            "departure_time_utc": "2027-01-21T09:20:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-01-21T17:35:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-01-21T14:35:00Z",
+            "duration_minutes": 315,
+            "aircraft": "Boeing 737-800 (winglets)"
+          }
+        ]
+      }
+    }
+  ],
+  "observed_at": "2026-12-22T12:06:36.846890Z"
+}

@@ -16,6 +16,7 @@
             <th>Airline</th>
             <th>Departure</th>
             <th>Arrival</th>
+            <th>Stops</th>
             <th>Price</th>
         </tr>
         {% for flight in results %}
@@ -23,6 +24,7 @@
             <td>{{ flight["airline"] }}</td>
             <td>{{ flight["departure_time"] }}</td>
             <td>{{ flight["arrival_time"] }}</td>
+            <td>{{ flight["stops"] }}</td>
             <td>${{ flight["price"] }}</td>
         </tr>
         {% endfor %}
@@ -35,6 +37,7 @@
             <th>Airline</th>
             <th>Departure</th>
             <th>Arrival</th>
+            <th>Stops</th>
             <th>Price</th>
         </tr>
         {% for flight in return_results %}
@@ -42,6 +45,7 @@
             <td>{{ flight["airline"] }}</td>
             <td>{{ flight["departure_time"] }}</td>
             <td>{{ flight["arrival_time"] }}</td>
+            <td>{{ flight["stops"] }}</td>
             <td>${{ flight["price"] }}</td>
         </tr>
         {% endfor %}

@@ -1,6 +1,8 @@
 from datetime import datetime
 import json
 
+VALID_SORT_FIELDS = ["price", "departure_time", "arrival_time"]
+
 with open("flights.json", encoding="utf-8") as f:
     flights = json.load(f)
 
@@ -31,9 +33,8 @@ def to_airport_code(text):
 
 
 def search_flights(flights, origin, destination, date, sorting_by = "price"):
-    valid_fields = ["price", "departure_time", "arrival_time"]
-    if sorting_by not in valid_fields:
-        raise ValueError(f"sorting_by must be one of {valid_fields}, got '{sorting_by}'")
+    if sorting_by not in VALID_SORT_FIELDS:
+        raise ValueError(f"sorting_by must be one of {VALID_SORT_FIELDS}, got '{sorting_by}'")
     results = []
     for flight in flights:
         if origin == flight["origin"] and destination == flight["destination"] and date == flight["date"]:
