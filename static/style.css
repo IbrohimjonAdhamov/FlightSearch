@@ -1,0 +1,82 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+h1, h2 {
+    color: #1a3a5c;
+}
+
+.search-title {
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+form > input, form > select, .date-field {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.date-field input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+form > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1558b0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-bottom: 24px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #1a3a5c;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f0f4f8;
+}
+
+a {
+    color: #1a73e8;
+}

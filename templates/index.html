@@ -2,14 +2,19 @@
 <html>
 <head>
     <title>Flight Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Flight Search</h1>
+    <h1 class="search-title">Flight Search</h1>
     <form action="/search" method="get">
         <input type="text" name="origin" placeholder="From (city or code)" required>
         <input type="text" name="destination" placeholder="To (city or code)" required>
-        <input type="date" name="date" required>
-        <input type="date" name="return_date" >
+        <div class="date-field">
+            <input id="departure-date" type="text" name="date" placeholder="Departure" aria-label="Departure" required>
+        </div>
+        <div class="date-field">
+            <input id="return-date" type="text" name="return_date" placeholder="Return" aria-label="Return">
+        </div>
         <select name="sort_by">
             <option value="price">Cheapest First</option>
             <option value="departure_time">Earliest First</option>
@@ -18,5 +23,17 @@
         <button type="submit">Search</button>
 
     </form>
+    <script>
+        document.querySelectorAll(".date-field input").forEach(function (input) {
+            input.addEventListener("focus", function () {
+                input.type = "date";
+            });
+            input.addEventListener("blur", function () {
+                if (!input.value) {
+                    input.type = "text";
+                }
+            });
+        });
+    </script>
 </body>
 </html>
