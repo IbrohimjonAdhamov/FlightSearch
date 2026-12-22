@@ -8,8 +8,8 @@
     <form action="/search" method="get">
         <input type="text" name="origin" placeholder="From (city or code)" required>
         <input type="text" name="destination" placeholder="To (city or code)" required>
-        <input type="text" name="date" placeholder="YYYY-MM-DD" required>
-        <input type="text" name="return_date" placeholder="Return date (optional)">
+        <input type="date" name="date" required>
+        <input type="date" name="return_date" >
         <select name="sort_by">
             <option value="price">Cheapest First</option>
             <option value="departure_time">Earliest First</option>
