@@ -39,8 +39,38 @@ flight4 = {
     "price": 170
 }
 
+flight5 = {
+    "origin": "IST",
+    "destination": "TAS",
+    "date": "2026-12-30",
+    "airline": "Turkish Airlines",
+    "departure_time": "08:20",
+    "arrival_time": "15:45",
+    "price": 280
+}
 
-flights = [flight1, flight2, flight3, flight4]
+flight6 = {
+    "origin": "IST",
+    "destination": "TAS",
+    "date": "2026-12-30",
+    "airline": "Uzbekistan Airways",
+    "departure_time": "13:40",
+    "arrival_time": "20:55",
+    "price": 220
+}
+
+flight7 = {
+    "origin": "IST",
+    "destination": "TAS",
+    "date": "2026-12-31",
+    "airline": "Pegasus",
+    "departure_time": "22:10",
+    "arrival_time": "05:30",
+    "price": 195
+}
+
+
+flights = [flight1, flight2, flight3, flight4, flight5, flight6, flight7]
 
 CITY_TO_CODE = {
     "tashkent": "TAS",

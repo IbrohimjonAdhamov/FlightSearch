@@ -16,11 +16,16 @@ def find_flight():
     destination = to_airport_code(destination)
     date = request.args.get("date")
     sort_by = request.args.get("sort_by", "price")
-    try:
+    return_date = request.args.get("return_date", "")
+
+    return_results = []
+    try:    
         results = search_flights(flights, origin, destination, date, sorting_by=sort_by)
+        if return_date:
+            return_results = search_flights(flights, destination, origin, return_date, sorting_by=sort_by)
     except ValueError:
         return render_template("results.html", results=[], error="Invalid sort option."), 400
-    return render_template("results.html", results=results)
+    return render_template("results.html", results=results, return_results=return_results)
 
 if __name__ == "__main__":
     app.run(debug=True)
