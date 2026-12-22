@@ -1,0 +1,9 @@
+[
+    {"origin": "TAS", "destination": "IST", "date": "2026-12-25", "airline": "Uzbekistan Airways", "departure_time": "09:05", "arrival_time": "14:30", "price": 250},
+    {"origin": "TAS", "destination": "ICN", "date": "2026-12-25", "airline": "Turkish Airlines", "departure_time": "10:10", "arrival_time": "15:30", "price": 300},
+    {"origin": "TAS", "destination": "IST", "date": "2026-12-26", "airline": "Air China", "departure_time": "16:10", "arrival_time": "22:30", "price": 350},
+    {"origin": "TAS", "destination": "IST", "date": "2026-12-25", "airline": "American Airlines", "departure_time": "14:10", "arrival_time": "17:30", "price": 170},
+    {"origin": "IST", "destination": "TAS", "date": "2026-12-30", "airline": "Turkish Airlines", "departure_time": "08:20", "arrival_time": "15:45", "price": 280},
+    {"origin": "IST", "destination": "TAS", "date": "2026-12-30", "airline": "Uzbekistan Airways", "departure_time": "13:40", "arrival_time": "20:55", "price": 220},
+    {"origin": "IST", "destination": "TAS", "date": "2026-12-31", "airline": "Pegasus", "departure_time": "22:10", "arrival_time": "05:30", "price": 195}
+]

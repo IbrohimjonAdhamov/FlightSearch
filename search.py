@@ -1,75 +1,9 @@
 from datetime import datetime
+import json
 
+with open("flights.json", encoding="utf-8") as f:
+    flights = json.load(f)
 
-flight1 = {
-    "origin": "TAS",
-    "destination": "IST",
-    "date": "2026-12-25",
-    "airline": "Uzbekistan Airways",
-    "departure_time": "09:05",
-    "arrival_time": "14:30",
-    "price": 250
-}
-
-flight2 = {
-    "origin": "TAS",
-    "destination": "ICN",
-    "date": "2026-12-25",
-    "airline": "Turkish Airlines",
-    "departure_time": "10:10",
-    "arrival_time": "15:30",
-    "price": 300
-}
-
-flight3 = {
-    "origin": "TAS",
-    "destination": "IST",
-    "date": "2026-12-26",
-    "airline": "Air China",
-    "departure_time": "16:10",
-    "arrival_time": "22:30",
-    "price": 350
-}
-
-flight4 = {
-    "origin": "TAS",
-    "destination": "IST",
-    "date": "2026-12-25",
-    "airline": "American Airlines",
-    "departure_time": "14:10",
-    "arrival_time": "17:30",
-    "price": 170
-}
-
-flight5 = {
-    "origin": "IST",
-    "destination": "TAS",
-    "date": "2026-12-30",
-    "airline": "Turkish Airlines",
-    "departure_time": "08:20",
-    "arrival_time": "15:45",
-    "price": 280
-}
-
-flight6 = {
-    "origin": "IST",
-    "destination": "TAS",
-    "date": "2026-12-30",
-    "airline": "Uzbekistan Airways",
-    "departure_time": "13:40",
-    "arrival_time": "20:55",
-    "price": 220
-}
-
-flight7 = {
-    "origin": "IST",
-    "destination": "TAS",
-    "date": "2026-12-31",
-    "airline": "Pegasus",
-    "departure_time": "22:10",
-    "arrival_time": "05:30",
-    "price": 195
-}
 
 def is_valid_date(text):
     try:
@@ -79,10 +13,6 @@ def is_valid_date(text):
         return False
 
         
-
-
-
-flights = [flight1, flight2, flight3, flight4, flight5, flight6, flight7]
 
 CITY_TO_CODE = {
     "tashkent": "TAS",
