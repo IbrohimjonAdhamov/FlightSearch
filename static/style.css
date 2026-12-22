@@ -80,3 +80,34 @@ tr:nth-child(even) {
 a {
     color: #1a73e8;
 }
+
+.account-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.account-nav form {
+    margin: 0;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 360px;
+    gap: 10px;
+}
+
+.auth-form label {
+    font-weight: bold;
+}
+
+.form-error {
+    color: #b42318;
+}
+
+.secondary-button {
+    background-color: #526579;
+}
