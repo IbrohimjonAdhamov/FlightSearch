@@ -1,3 +1,5 @@
+from datetime import datetime
+
 
 flight1 = {
     "origin": "TAS",
@@ -68,6 +70,16 @@ flight7 = {
     "arrival_time": "05:30",
     "price": 195
 }
+
+def is_valid_date(text):
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
+
+        
+
 
 
 flights = [flight1, flight2, flight3, flight4, flight5, flight6, flight7]
