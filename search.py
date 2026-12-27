@@ -19,11 +19,15 @@ def is_valid_date(text):
 CITY_TO_CODE = {
     "tashkent": "TAS",
     "istanbul": "IST",
-    "seoul": "ICN"
+    "seoul": "ICN",
+    "new york": "NYC",
+    "new york city": "NYC",
+    "toronto": "YTO",
+    "paris": "PAR",
 }
 
 def to_airport_code(text):
-    cleaned_text = text.strip().lower()
+    cleaned_text = " ".join(text.casefold().split())
     code = CITY_TO_CODE.get(cleaned_text)
     if code:
         return code
@@ -37,7 +41,13 @@ def search_flights(flights, origin, destination, date, sorting_by = "price"):
         raise ValueError(f"sorting_by must be one of {VALID_SORT_FIELDS}, got '{sorting_by}'")
     results = []
     for flight in flights:
-        if origin == flight["origin"] and destination == flight["destination"] and date == flight["date"]:
+        flight_origin = flight.get("search_origin", flight["origin"])
+        flight_destination = flight.get("search_destination", flight["destination"])
+        if (
+            origin == flight_origin
+            and destination == flight_destination
+            and date == flight["date"]
+        ):
             results.append(flight)
 
     sorted_list = sorted(results, key=lambda flight: flight[sorting_by])

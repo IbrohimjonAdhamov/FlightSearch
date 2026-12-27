@@ -8,15 +8,23 @@ from dotenv import load_dotenv
 
 MAX_AGE = 300
 CACHE = {}
+AIRPORT_CACHE = {}
 
 load_dotenv()
 
-def convert_itinerary(itinerary):
+def convert_itinerary(itinerary, requested_origin=None, requested_destination=None):
     leg = convert_leg(itinerary["outbound"])
     price = itinerary["price"]["amount"]
     return {
         "origin": leg["segments"][0]["departure_airport"],
         "destination": leg["segments"][-1]["arrival_airport"],
+        "search_origin": (
+            requested_origin or leg["segments"][0]["departure_airport"]
+        ),
+        "search_destination": (
+            requested_destination or leg["segments"][-1]["arrival_airport"]
+        ),
+        "segment_signature": flight_segment_signature(leg["segments"]),
         "date": leg["departure_date"],
         "departure_date": leg["departure_date"],
         "airline": leg["airline"],
@@ -56,6 +64,24 @@ def format_duration(minutes):
     if minutes:
         parts.append(f"{minutes}m")
     return " ".join(parts) or "0m"
+
+
+def flight_segment_signature(segments):
+    return [
+        [
+            str(
+                segment.get("marketing_carrier_code")
+                or segment.get("operating_carrier_code")
+                or ""
+            ),
+            str(segment.get("flight_number") or ""),
+            segment["departure_airport"],
+            segment["arrival_airport"],
+            segment["departure_time_local"],
+            segment["arrival_time_local"],
+        ]
+        for segment in segments
+    ]
 
 
 def convert_leg(leg):
@@ -159,6 +185,49 @@ def convert_baggage(itinerary):
     }
 
 
+def fetch_airports(query, limit=10):
+    query = " ".join(query.split())
+    if len(query) < 2:
+        return []
+
+    cache_key = (query.casefold(), limit)
+    entry = AIRPORT_CACHE.get(cache_key)
+    if entry and time.time() - entry["time"] < MAX_AGE:
+        return entry["data"]
+
+    api_key = os.getenv("IGNAV_API_KEY")
+    if not api_key:
+        raise RuntimeError("IGNAV_API_KEY is not set")
+
+    response = requests.get(
+        "https://ignav.com/api/airports",
+        headers={"X-Api-Key": api_key},
+        params={"q": query, "limit": limit},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, list):
+        raise RuntimeError("Flight service returned invalid airport-search data")
+
+    airports = []
+    for airport in data:
+        if not isinstance(airport, dict) or any(
+            not isinstance(airport.get(field), str)
+            for field in ("code", "name", "city", "country")
+        ):
+            raise RuntimeError("Flight service returned invalid airport-search data")
+        airports.append({
+            "code": airport["code"].strip().upper(),
+            "name": airport["name"].strip(),
+            "city": airport["city"].strip(),
+            "country": airport["country"].strip(),
+        })
+
+    AIRPORT_CACHE[cache_key] = {"data": airports, "time": time.time()}
+    return airports
+
+
 def remove_duplicates(flights):
     seen = {}
     for flight in flights:
@@ -228,10 +297,73 @@ def fetch_live_flights(
     response.raise_for_status()
     data = response.json()
     flights = remove_duplicates(
-        [convert_itinerary(itinerary) for itinerary in data.get("itineraries", [])]
+        [
+            convert_itinerary(itinerary, origin, destination)
+            for itinerary in data.get("itineraries", [])
+        ]
     )
     CACHE[cache_key] = {"data": flights, "time": time.time()}
     return flights
+
+
+def find_round_trip_ignav_id(
+    origin,
+    destination,
+    departure_date,
+    return_date,
+    departure_signature,
+    return_signature,
+    adults=1,
+    children=0,
+    infants_in_seat=0,
+    infants_on_lap=0,
+    cabin_class="economy",
+):
+    api_key = os.getenv("IGNAV_API_KEY")
+    if not api_key:
+        raise RuntimeError("IGNAV_API_KEY is not set")
+
+    response = requests.post(
+        "https://ignav.com/api/fares/round-trip",
+        headers={"X-Api-Key": api_key},
+        json={
+            "origin": origin,
+            "destination": destination,
+            "departure_date": departure_date,
+            "return_date": return_date,
+            "adults": adults,
+            "children": children,
+            "infants_in_seat": infants_in_seat,
+            "infants_on_lap": infants_on_lap,
+            "cabin_class": cabin_class,
+        },
+        timeout=15,
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict) or not isinstance(data.get("itineraries"), list):
+        raise RuntimeError("Flight service returned invalid round-trip data")
+
+    for itinerary in data["itineraries"]:
+        if (
+            not isinstance(itinerary, dict)
+            or not isinstance(itinerary.get("outbound"), dict)
+            or not isinstance(itinerary.get("inbound"), dict)
+        ):
+            raise RuntimeError("Flight service returned invalid round-trip data")
+
+        outbound = convert_leg(itinerary["outbound"])
+        inbound = convert_leg(itinerary["inbound"])
+        if (
+            flight_segment_signature(outbound["segments"]) == departure_signature
+            and flight_segment_signature(inbound["segments"]) == return_signature
+        ):
+            ignav_id = itinerary.get("ignav_id")
+            if not isinstance(ignav_id, str) or not ignav_id:
+                raise RuntimeError("Flight service returned an invalid itinerary ID")
+            return ignav_id
+
+    return None
 
 
 def fetch_booking_links(ignav_id):
@@ -252,7 +384,11 @@ def fetch_booking_links(ignav_id):
     if not isinstance(data, dict) or not isinstance(data.get("booking_options"), list):
         raise RuntimeError("Flight service returned invalid booking-link data")
     for option in data["booking_options"]:
-        if not isinstance(option, dict) or not isinstance(option.get("links"), list):
+        if (
+            not isinstance(option, dict)
+            or not isinstance(option.get("legs"), list)
+            or not isinstance(option.get("links"), list)
+        ):
             raise RuntimeError("Flight service returned invalid booking-link data")
         for link in option.get("links", []):
             if not isinstance(link, dict) or "url" not in link:

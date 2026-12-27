@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flightsearch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: IGNAV_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

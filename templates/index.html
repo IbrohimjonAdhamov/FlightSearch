@@ -18,10 +18,12 @@
     </nav>
     <h1 class="search-title">Flight Search</h1>
     <form action="/search" method="get" class="search-form">
-        <input type="text" name="origin" placeholder="From" aria-label="Origin city or airport code" required>
-        <input type="text" name="destination" placeholder="To" aria-label="Destination city or airport code" required>
+        <input type="text" name="origin" list="origin-airports" placeholder="From" aria-label="Origin city or airport code" autocomplete="off" required>
+        <datalist id="origin-airports"></datalist>
+        <input type="text" name="destination" list="destination-airports" placeholder="To" aria-label="Destination city or airport code" autocomplete="off" required>
+        <datalist id="destination-airports"></datalist>
         <div class="date-field">
-            <input id="departure-date" type="text" name="date" placeholder="Departure" aria-label="Departure" required>
+            <input id="departure-date" type="text" name="date" placeholder="Depart" aria-label="Departure" required>
         </div>
         <div class="date-field">
             <input id="return-date" type="text" name="return_date" placeholder="Return" aria-label="Return">
@@ -187,6 +189,72 @@
                     input.type = "text";
                 }
             });
+        });
+
+        var airportFields = [
+            {
+                input: document.querySelector('[name="origin"]'),
+                options: document.querySelector("#origin-airports")
+            },
+            {
+                input: document.querySelector('[name="destination"]'),
+                options: document.querySelector("#destination-airports")
+            }
+        ];
+
+        airportFields.forEach(function (field) {
+            field.input.addEventListener("input", function () {
+                var query = field.input.value.trim();
+                field.input.setCustomValidity("");
+                window.clearTimeout(field.timer);
+                field.options.replaceChildren();
+
+                if (query.length < 2 || /^[a-z]{3}$/i.test(query)) {
+                    return;
+                }
+
+                field.timer = window.setTimeout(function () {
+                    fetch("{{ url_for('airport_search') }}?q=" + encodeURIComponent(query), {
+                        headers: { "Accept": "application/json" }
+                    }).then(function (response) {
+                        if (!response.ok) {
+                            throw new Error("Airport lookup request failed");
+                        }
+                        return response.json();
+                    }).then(function (airports) {
+                        if (field.input.value.trim() !== query) {
+                            return;
+                        }
+                        airports.forEach(function (airport) {
+                            var option = document.createElement("option");
+                            option.value = airport.code;
+                            option.label = airport.city + ", " + airport.country
+                                + " — " + airport.name + " (" + airport.code + ")";
+                            field.options.appendChild(option);
+                        });
+                    }).catch(function () {
+                        if (field.input.value.trim() === query) {
+                            field.input.setCustomValidity(
+                                "Airport suggestions are unavailable. Enter a 3-letter IATA code instead."
+                            );
+                        }
+                    });
+                }, 300);
+            });
+        });
+
+        passengerForm.addEventListener("submit", function (event) {
+            for (var index = 0; index < airportFields.length; index += 1) {
+                var input = airportFields[index].input;
+                if (!/^[a-z]{3}$/i.test(input.value.trim())) {
+                    event.preventDefault();
+                    input.setCustomValidity(
+                        "Choose an airport from the suggestions or enter a 3-letter IATA code."
+                    );
+                    input.reportValidity();
+                    return;
+                }
+            }
         });
     </script>
 </body>

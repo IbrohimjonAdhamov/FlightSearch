@@ -6,6 +6,9 @@
 </head>
 <body>
     <h1>Booking options</h1>
+    {% if round_trip_note %}
+    <p role="status">{{ round_trip_note }}</p>
+    {% endif %}
     {% if error %}
     <p>{{ error }}</p>
     {% elif booking_options %}
@@ -28,7 +31,7 @@
     <p>Prices and seat availability can change. Confirm the flight details and total with the seller.</p>
     <p>If multiple booking groups are shown, complete a purchase for each group.</p>
     {% if separate_legs %}
-    <p>Departure and return are booked as separate one-way trips.</p>
+    <p>Some booking options require separate purchases for departure and return.</p>
     {% endif %}
     {% else %}
     <p>No booking links were found for this itinerary. Try searching again for current options.</p>

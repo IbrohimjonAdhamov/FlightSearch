@@ -22,7 +22,8 @@ h1, h2 {
 }
 
 .search-page {
-    max-width: 1500px;
+    max-width: 1280px;
+    padding: 0 24px;
 }
 
 form {
@@ -49,13 +50,17 @@ form > button {
 
 .search-form {
     display: grid;
+    box-sizing: border-box;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 16px;
     grid-template-columns:
-        minmax(76px, 1fr)
-        minmax(76px, 1fr)
-        minmax(100px, 1.2fr)
-        minmax(100px, 1.2fr)
-        minmax(145px, 1.7fr)
-        minmax(90px, 1fr)
+        minmax(72px, 0.8fr)
+        minmax(72px, 0.8fr)
+        minmax(95px, 1fr)
+        minmax(95px, 1fr)
+        minmax(145px, 1.5fr)
+        minmax(90px, 0.9fr)
         auto;
     gap: 8px;
     align-items: end;
@@ -67,7 +72,7 @@ form > button {
 }
 
 .search-form > input, .date-field input {
-    padding: 10px 6px;
+    padding: 10px 5px;
     font-size: 13px;
 }
 
@@ -76,6 +81,10 @@ form > button {
     height: 40px;
     min-height: 40px;
     box-sizing: border-box;
+}
+
+.search-form > button {
+    padding: 0 12px;
 }
 
 .traveler-picker {
@@ -539,7 +548,7 @@ a {
     background-color: #526579;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 780px) {
     .search-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

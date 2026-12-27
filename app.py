@@ -1,14 +1,20 @@
 from datetime import datetime
 from contextlib import closing
+import json
 import os
 import re
 import secrets
 import sqlite3
 
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from search import VALID_SORT_FIELDS, search_flights, to_airport_code, is_valid_date
 import requests
-from live import fetch_booking_links, fetch_live_flights
+from live import (
+    fetch_airports,
+    fetch_booking_links,
+    fetch_live_flights,
+    find_round_trip_ignav_id,
+)
 
 app = Flask(__name__)
 os.makedirs(app.instance_path, exist_ok=True)
@@ -35,11 +41,16 @@ def load_secret_key():
 
 
 app.config["SECRET_KEY"] = load_secret_key()
-app.config["DATABASE"] = os.path.join(app.instance_path, "users.sqlite3")
+app.config["DATABASE"] = os.environ.get(
+    "DATABASE_PATH",
+    os.path.join(app.instance_path, "users.sqlite3"),
+)
 
 
 def init_db():
-    os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
+    database_directory = os.path.dirname(app.config["DATABASE"])
+    if database_directory:
+        os.makedirs(database_directory, exist_ok=True)
     with closing(sqlite3.connect(app.config["DATABASE"])) as db:
         with db:
             db.execute(
@@ -125,6 +136,44 @@ def logout():
     return redirect(url_for("hello"))
 
 
+def parse_flight_signature(value):
+    if not value or len(value) > 10000:
+        return None
+    try:
+        signature = json.loads(value)
+    except (TypeError, ValueError):
+        return None
+    if (
+        not isinstance(signature, list)
+        or not signature
+        or len(signature) > 20
+        or any(
+            not isinstance(segment, list)
+            or len(segment) != 6
+            or any(not isinstance(field, str) for field in segment)
+            for segment in signature
+        )
+    ):
+        return None
+    return signature
+
+
+@app.route("/airport-search")
+def airport_search():
+    query = request.args.get("q", "").strip()
+    if len(query) < 2:
+        return jsonify([])
+    if len(query) > 100:
+        return jsonify({"error": "Search text is too long."}), 400
+
+    try:
+        airports = fetch_airports(query, limit=10)
+    except (requests.RequestException, RuntimeError):
+        app.logger.exception("Airport lookup failed")
+        return jsonify({"error": "Airport suggestions are unavailable."}), 502
+    return jsonify(airports)
+
+
 @app.route("/search")
 def find_flight():
     origin = request.args.get("origin", "")
@@ -198,6 +247,7 @@ def find_flight():
             }
             results = []
     except (requests.RequestException, RuntimeError):
+        app.logger.exception("Live flight search failed")
         return render_template("results.html", results=[], error="Flight service is unavailable. Try again later."), 502
     return render_template(
         "results.html",
@@ -220,6 +270,84 @@ def booking_links():
             separate_legs=False,
         ), 400
 
+    round_trip_note = None
+    if departure_id and return_id:
+        departure_signature = parse_flight_signature(
+            request.form.get("departure_signature", "")
+        )
+        return_signature = parse_flight_signature(
+            request.form.get("return_signature", "")
+        )
+        origin = to_airport_code(request.form.get("origin", ""))
+        destination = to_airport_code(request.form.get("destination", ""))
+        departure_date = request.form.get("departure_date", "")
+        return_date = request.form.get("return_date", "")
+
+        if (
+            departure_signature
+            and return_signature
+            and re.fullmatch(r"[A-Z0-9]{3}", origin)
+            and re.fullmatch(r"[A-Z0-9]{3}", destination)
+            and is_valid_date(departure_date)
+            and is_valid_date(return_date)
+        ):
+            try:
+                round_trip_id = find_round_trip_ignav_id(
+                    origin=origin,
+                    destination=destination,
+                    departure_date=departure_date,
+                    return_date=return_date,
+                    departure_signature=departure_signature,
+                    return_signature=return_signature,
+                    adults=int(request.form.get("adults", "1")),
+                    children=int(request.form.get("children", "0")),
+                    infants_in_seat=int(
+                        request.form.get("infants_in_seat", "0")
+                    ),
+                    infants_on_lap=int(
+                        request.form.get("infants_on_lap", "0")
+                    ),
+                    cabin_class=request.form.get("cabin_class", "economy"),
+                )
+                if round_trip_id:
+                    round_trip_data = fetch_booking_links(round_trip_id)
+                    if round_trip_data["booking_options"]:
+                        booking_options = round_trip_data["booking_options"]
+                        separate_legs = any(
+                            not {"outbound", "inbound"}.issubset(
+                                set(option.get("legs", []))
+                            )
+                            for option in booking_options
+                        )
+                        return render_template(
+                            "booking_links.html",
+                            error=None,
+                            booking_options=booking_options,
+                            missing_booking_groups=[],
+                            separate_legs=separate_legs,
+                            round_trip_note=None,
+                        )
+                    round_trip_note = (
+                        "No combined booking offer was found; showing separate "
+                        "flight booking options."
+                    )
+                else:
+                    round_trip_note = (
+                        "The selected flights were not available as a combined "
+                        "round trip; showing separate flight booking options."
+                    )
+            except (requests.RequestException, RuntimeError, ValueError):
+                app.logger.exception("Combined round-trip booking lookup failed")
+                round_trip_note = (
+                    "A combined booking could not be verified; showing separate "
+                    "flight booking options."
+                )
+        else:
+            round_trip_note = (
+                "A combined booking could not be verified; showing separate "
+                "flight booking options."
+            )
+
     try:
         if departure_id and return_id:
             booking_options = []
@@ -240,12 +368,14 @@ def booking_links():
             booking_options = data["booking_options"]
             missing_booking_groups = []
     except (requests.RequestException, RuntimeError):
+        app.logger.exception("Booking-link lookup failed")
         return render_template(
             "booking_links.html",
             error="Booking links are unavailable. Try again later.",
             booking_options=[],
             missing_booking_groups=[],
             separate_legs=False,
+            round_trip_note=round_trip_note,
         ), 502
 
     return render_template(
@@ -254,6 +384,7 @@ def booking_links():
         booking_options=booking_options,
         missing_booking_groups=missing_booking_groups,
         separate_legs=bool(departure_id and return_id),
+        round_trip_note=round_trip_note,
     )
 
 if __name__ == "__main__":

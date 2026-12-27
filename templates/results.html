@@ -82,6 +82,7 @@
                     value="{{ flight.ignav_id }}"
                     data-price="{{ flight.price }}"
                     data-currency="{{ flight.currency }}"
+                    data-signature="{{ (flight.segment_signature or [])|tojson|forceescape }}"
                 >{{ flight.airline }} · {{ flight.departure_date }} {{ flight.departure_time }} · {% if flight.stops == 0 %}Nonstop{% elif flight.stops == 1 %}1 stop{% else %}{{ flight.stops }} stops{% endif %} · {{ flight.currency }} {{ flight.price }}</option>
                 {% endfor %}
             </select>
@@ -104,6 +105,7 @@
                     value="{{ flight.ignav_id }}"
                     data-price="{{ flight.price }}"
                     data-currency="{{ flight.currency }}"
+                    data-signature="{{ (flight.segment_signature or [])|tojson|forceescape }}"
                 >{{ flight.airline }} · {{ flight.departure_date }} {{ flight.departure_time }} · {% if flight.stops == 0 %}Nonstop{% elif flight.stops == 1 %}1 stop{% else %}{{ flight.stops }} stops{% endif %} · {{ flight.currency }} {{ flight.price }}</option>
                 {% endfor %}
             </select>
@@ -123,6 +125,17 @@
         <form action="{{ url_for('booking_links') }}" method="post" class="booking-form">
             <input type="hidden" name="departure_ignav_id" value="{{ round_trip_results.departures[0].ignav_id }}">
             <input type="hidden" name="return_ignav_id" value="{{ round_trip_results.returns[0].ignav_id }}">
+            <input type="hidden" name="departure_signature" value="{{ (round_trip_results.departures[0].segment_signature or [])|tojson|forceescape }}">
+            <input type="hidden" name="return_signature" value="{{ (round_trip_results.returns[0].segment_signature or [])|tojson|forceescape }}">
+            <input type="hidden" name="origin" value="{{ request.args.get('origin', '') }}">
+            <input type="hidden" name="destination" value="{{ request.args.get('destination', '') }}">
+            <input type="hidden" name="departure_date" value="{{ request.args.get('date', '') }}">
+            <input type="hidden" name="return_date" value="{{ request.args.get('return_date', '') }}">
+            <input type="hidden" name="adults" value="{{ request.args.get('adults', '1') }}">
+            <input type="hidden" name="children" value="{{ request.args.get('children', '0') }}">
+            <input type="hidden" name="infants_in_seat" value="{{ request.args.get('infants_in_seat', '0') }}">
+            <input type="hidden" name="infants_on_lap" value="{{ request.args.get('infants_on_lap', '0') }}">
+            <input type="hidden" name="cabin_class" value="{{ request.args.get('cabin_class', 'economy') }}">
             <button type="submit">View booking options</button>
         </form>
     </section>
@@ -155,6 +168,8 @@
         if (departureChoice && returnChoice) {
             var departureId = document.querySelector('input[name="departure_ignav_id"]');
             var returnId = document.querySelector('input[name="return_ignav_id"]');
+            var departureSignature = document.querySelector('input[name="departure_signature"]');
+            var returnSignature = document.querySelector('input[name="return_signature"]');
             var totalPrice = document.querySelector(".trip-total strong");
             var departureItineraries = document.querySelectorAll(".departure-itinerary");
             var returnItineraries = document.querySelectorAll(".return-itinerary");
@@ -181,6 +196,8 @@
                 var selectedReturn = returnChoice.selectedOptions[0];
                 departureId.value = selectedDeparture.value;
                 returnId.value = selectedReturn.value;
+                departureSignature.value = selectedDeparture.dataset.signature || "[]";
+                returnSignature.value = selectedReturn.dataset.signature || "[]";
                 updateItineraries(departureChoice, departureItineraries);
                 updateItineraries(returnChoice, returnItineraries);
 
