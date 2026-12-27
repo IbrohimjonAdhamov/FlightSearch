@@ -113,7 +113,7 @@ class FlightSearchTests(unittest.TestCase):
 
         self.assertEqual(blocked.status_code, 429)
         fetch_live_mock.assert_not_called()
-        fetch_airports_mock.assert_called_once()
+        self.assertEqual(fetch_airports_mock.call_count, 2)
 
         other_client = app.test_client()
         with other_client.session_transaction() as user_session:
