@@ -4,7 +4,7 @@
     <title>Flight Search</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="search-page">
     <nav class="account-nav">
         {% if user_email %}
         <span>Signed in as {{ user_email }}</span>
@@ -17,24 +17,167 @@
         {% endif %}
     </nav>
     <h1 class="search-title">Flight Search</h1>
-    <form action="/search" method="get">
-        <input type="text" name="origin" placeholder="From (city or code)" required>
-        <input type="text" name="destination" placeholder="To (city or code)" required>
+    <form action="/search" method="get" class="search-form">
+        <input type="text" name="origin" placeholder="From" aria-label="Origin city or airport code" required>
+        <input type="text" name="destination" placeholder="To" aria-label="Destination city or airport code" required>
         <div class="date-field">
             <input id="departure-date" type="text" name="date" placeholder="Departure" aria-label="Departure" required>
         </div>
         <div class="date-field">
             <input id="return-date" type="text" name="return_date" placeholder="Return" aria-label="Return">
         </div>
-        <select name="sort_by">
-            <option value="price">Cheapest First</option>
-            <option value="departure_time">Earliest First</option>
-            <option value="arrival_time">Early arrival first</option>
-        </select>
+        <details class="traveler-picker">
+            <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"></path>
+                </svg>
+                <span id="traveler-summary">1 adult · Economy</span>
+                <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="traveler-popover">
+                <p class="traveler-help">Choose the exact number of travelers for the best fares.</p>
+            <fieldset class="traveler-box">
+                <legend>Travelers</legend>
+                <div class="passenger-row">
+                    <label for="adults">Adults<small>12+ years old</small></label>
+                    <div class="passenger-stepper">
+                        <button class="step-button" type="button" data-target="adults" data-step="-1" aria-label="Remove one adult">−</button>
+                        <input id="adults" type="number" name="adults" min="1" max="9" value="1" required>
+                        <button class="step-button" type="button" data-target="adults" data-step="1" aria-label="Add one adult">+</button>
+                    </div>
+                </div>
+                <div class="passenger-row">
+                    <label for="children">Children<small>2–11 years old</small></label>
+                    <div class="passenger-stepper">
+                        <button class="step-button" type="button" data-target="children" data-step="-1" aria-label="Remove one child">−</button>
+                        <input id="children" type="number" name="children" min="0" max="8" value="0" required>
+                        <button class="step-button" type="button" data-target="children" data-step="1" aria-label="Add one child">+</button>
+                    </div>
+                </div>
+                <div class="passenger-row">
+                    <label for="infants-on-lap">Infants on lap<small>Under 2 years old</small></label>
+                    <div class="passenger-stepper">
+                        <button class="step-button" type="button" data-target="infants-on-lap" data-step="-1" aria-label="Remove one lap infant">−</button>
+                        <input id="infants-on-lap" type="number" name="infants_on_lap" min="0" max="8" value="0" required>
+                        <button class="step-button" type="button" data-target="infants-on-lap" data-step="1" aria-label="Add one lap infant">+</button>
+                    </div>
+                </div>
+                <div class="passenger-row">
+                    <label for="infants-in-seat">Infants with a seat<small>Under 2 years old</small></label>
+                    <div class="passenger-stepper">
+                        <button class="step-button" type="button" data-target="infants-in-seat" data-step="-1" aria-label="Remove one seated infant">−</button>
+                        <input id="infants-in-seat" type="number" name="infants_in_seat" min="0" max="8" value="0" required>
+                        <button class="step-button" type="button" data-target="infants-in-seat" data-step="1" aria-label="Add one seated infant">+</button>
+                    </div>
+                </div>
+            </fieldset>
+            <label class="cabin-field">
+                Cabin class
+                <select id="cabin-class" name="cabin_class">
+                    <option value="economy" selected>Economy</option>
+                    <option value="business">Business</option>
+                </select>
+            </label>
+            <p id="seat-summary" class="traveler-summary" aria-live="polite">Travelers / tickets: 1 · Seats required: 1</p>
+            <p id="traveler-error" class="traveler-error" role="alert"></p>
+            </div>
+        </details>
+        <label class="sort-field">
+            Sort by
+            <select name="sort_by">
+                <option value="price">Cheapest First</option>
+                <option value="departure_time">Earliest First</option>
+                <option value="arrival_time">Early arrival first</option>
+            </select>
+        </label>
         <button type="submit">Search</button>
 
     </form>
     <script>
+        var passengerForm = document.querySelector(".search-form");
+        var adultsInput = document.querySelector("#adults");
+        var childrenInput = document.querySelector("#children");
+        var seatedInfantsInput = document.querySelector("#infants-in-seat");
+        var lapInfantsInput = document.querySelector("#infants-on-lap");
+        var cabinInput = document.querySelector("#cabin-class");
+        var travelerSummary = document.querySelector("#traveler-summary");
+        var seatSummary = document.querySelector("#seat-summary");
+        var travelerError = document.querySelector("#traveler-error");
+        var passengerInputs = [
+            adultsInput,
+            childrenInput,
+            seatedInfantsInput,
+            lapInfantsInput
+        ];
+
+        function updateTravelerSummary() {
+            var adults = Number(adultsInput.value);
+            var children = Number(childrenInput.value);
+            var seatedInfants = Number(seatedInfantsInput.value);
+            var lapInfants = Number(lapInfantsInput.value);
+            var totalTravelers = adults + children + seatedInfants + lapInfants;
+            var seatsRequired = adults + children + seatedInfants;
+            var travelerParts = [];
+            if (adults) {
+                travelerParts.push(adults + (adults === 1 ? " adult" : " adults"));
+            }
+            if (children) {
+                travelerParts.push(children + (children === 1 ? " child" : " children"));
+            }
+            if (lapInfants) {
+                travelerParts.push(lapInfants + (lapInfants === 1 ? " lap infant" : " lap infants"));
+            }
+            if (seatedInfants) {
+                travelerParts.push(seatedInfants + (seatedInfants === 1 ? " seated infant" : " seated infants"));
+            }
+
+            travelerSummary.textContent = travelerParts.join(", ")
+                + " · " + cabinInput.selectedOptions[0].text;
+            seatSummary.textContent = "Travelers / tickets: " + totalTravelers
+                + " · Seats required: " + seatsRequired;
+
+            var validationMessages = [];
+            if (totalTravelers > 9) {
+                validationMessages.push("A search can include at most 9 travelers.");
+            }
+            if (lapInfants > adults) {
+                validationMessages.push("Lap infants cannot outnumber adults.");
+            }
+            travelerError.textContent = validationMessages.join(" ");
+            adultsInput.setCustomValidity(
+                totalTravelers > 9 ? "A search can include at most 9 travelers." : ""
+            );
+            lapInfantsInput.setCustomValidity(
+                lapInfants > adults ? "Lap infants cannot outnumber adults." : ""
+            );
+
+            document.querySelectorAll(".step-button").forEach(function (button) {
+                var input = document.getElementById(button.dataset.target);
+                var count = Number(input.value);
+                var step = Number(button.dataset.step);
+                button.disabled = step < 0
+                    ? count <= Number(input.min)
+                    : count >= Number(input.max)
+                        || totalTravelers >= 9
+                        || (input === lapInfantsInput && count >= adults);
+            });
+        }
+
+        passengerInputs.forEach(function (input) {
+            input.addEventListener("input", updateTravelerSummary);
+        });
+        cabinInput.addEventListener("change", updateTravelerSummary);
+        passengerForm.addEventListener("submit", updateTravelerSummary);
+        updateTravelerSummary();
+
+        document.querySelectorAll(".step-button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var input = document.getElementById(button.dataset.target);
+                input.value = Number(input.value) + Number(button.dataset.step);
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+        });
+
         document.querySelectorAll(".date-field input").forEach(function (input) {
             input.addEventListener("focus", function () {
                 input.type = "date";

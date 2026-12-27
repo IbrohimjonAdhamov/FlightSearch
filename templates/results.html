@@ -1,3 +1,65 @@
+{% macro leg_details(leg, label) %}
+<section class="leg-details">
+    <h3>{{ label }} · {{ leg.airline }}</h3>
+    <p>{{ leg.departure_date }} {{ leg.departure_time }} → {{ leg.arrival_date }} {{ leg.arrival_time }}{% if leg.arrival_day_label %} ({{ leg.arrival_day_label }}){% endif %} · {% if leg.stops == 0 %}Nonstop{% elif leg.stops == 1 %}1 stop{% else %}{{ leg.stops }} stops{% endif %}</p>
+    <ol class="segment-list">
+        {% for segment in leg.segments %}
+        <li class="flight-segment">
+            <strong>{{ segment.marketing_carrier_name or segment.operating_carrier_name or leg.airline }}{% if segment.flight_number %} {{ segment.flight_number }}{% endif %}</strong>
+            <p>Departs {{ segment.departure_airport }} · {{ segment.departure_date }} {{ segment.departure_time }}</p>
+            <p>Arrives {{ segment.arrival_airport }} · {{ segment.arrival_date }} {{ segment.arrival_time }}{% if segment.arrival_day_label %} ({{ segment.arrival_day_label }}){% endif %}</p>
+            {% if segment.connection_after %}
+            <p class="connection-details">
+                {% if segment.connection_after.airport_change %}
+                Airport change: {{ segment.connection_after.arrival_airport }} → {{ segment.connection_after.departure_airport }}
+                {% else %}
+                Transfer at {{ segment.connection_after.arrival_airport }}
+                {% endif %}
+                · Layover: {{ segment.connection_after.layover or "time unavailable" }}
+            </p>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endmacro %}
+
+{% macro baggage_details(baggage) %}
+<p class="baggage-details">
+    <strong>Baggage allowance:</strong>
+    {% if baggage %}
+    Carry-on: {{ baggage.carry_on if baggage.carry_on is not none else "not provided" }};
+    checked: {{ baggage.checked if baggage.checked is not none else "not provided" }}
+    {% else %}
+    Not provided by the fare source
+    {% endif %}
+</p>
+{% endmacro %}
+
+{% macro flight_summary(leg, label, show_price=false) %}
+<div class="itinerary-label">{{ label }}</div>
+<div class="flight-overview">
+    <div class="flight-endpoint">
+        <strong>{{ leg.departure_time }}</strong>
+        <span>{{ leg.origin }}</span>
+    </div>
+    <div class="flight-duration">
+        <span>{{ leg.duration or "Duration unavailable" }}</span>
+        <span class="flight-duration-line" aria-hidden="true"></span>
+    </div>
+    <div class="flight-endpoint">
+        <strong>{{ leg.arrival_time }}</strong>
+        <span>{{ leg.destination }}</span>
+    </div>
+    {% if show_price %}
+    <div class="flight-price">
+        <span>Price</span>
+        <strong>{{ leg.currency }} {{ leg.price }}</strong>
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,52 +71,135 @@
 
     {% if error %}
     <p>{{ error }}</p>
-    {% elif results %}
-    <h2>Outbound</h2>
-    <table>
-        <tr>
-            <th>Airline</th>
-            <th>Departure</th>
-            <th>Arrival</th>
-            <th>Stops</th>
-            <th>Price</th>
-        </tr>
-        {% for flight in results %}
-        <tr>
-            <td>{{ flight["airline"] }}</td>
-            <td>{{ flight["departure_time"] }}</td>
-            <td>{{ flight["arrival_time"] }}</td>
-            <td>{{ flight["stops"] }}</td>
-            <td>${{ flight["price"] }}</td>
-        </tr>
+    {% elif round_trip_results %}
+    {% if round_trip_results.departures and round_trip_results.returns %}
+    <section class="flight-option">
+        <label>
+            Departure flight
+            <select class="departure-choice">
+                {% for flight in round_trip_results.departures %}
+                <option
+                    value="{{ flight.ignav_id }}"
+                    data-price="{{ flight.price }}"
+                    data-currency="{{ flight.currency }}"
+                >{{ flight.airline }} · {{ flight.departure_date }} {{ flight.departure_time }} · {% if flight.stops == 0 %}Nonstop{% elif flight.stops == 1 %}1 stop{% else %}{{ flight.stops }} stops{% endif %} · {{ flight.currency }} {{ flight.price }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% for flight in round_trip_results.departures %}
+        <div class="departure-itinerary" data-itinerary-id="{{ flight.ignav_id }}"{% if not loop.first %} hidden{% endif %}>
+            {{ flight_summary(flight, "Departure") }}
+            <details class="flight-details">
+                <summary><span class="visually-hidden">Departure flight details</span></summary>
+                {{ leg_details(flight, "Departure") }}
+                {{ baggage_details(flight.baggage) }}
+            </details>
+        </div>
         {% endfor %}
-    </table>
-
-    {% if return_results %}
-    <h2>Return</h2>
-    <table border="1">
-        <tr>
-            <th>Airline</th>
-            <th>Departure</th>
-            <th>Arrival</th>
-            <th>Stops</th>
-            <th>Price</th>
-        </tr>
-        {% for flight in return_results %}
-        <tr>
-            <td>{{ flight["airline"] }}</td>
-            <td>{{ flight["departure_time"] }}</td>
-            <td>{{ flight["arrival_time"] }}</td>
-            <td>{{ flight["stops"] }}</td>
-            <td>${{ flight["price"] }}</td>
-        </tr>
+        <label>
+            Return flight
+            <select class="return-choice">
+                {% for flight in round_trip_results.returns %}
+                <option
+                    value="{{ flight.ignav_id }}"
+                    data-price="{{ flight.price }}"
+                    data-currency="{{ flight.currency }}"
+                >{{ flight.airline }} · {{ flight.departure_date }} {{ flight.departure_time }} · {% if flight.stops == 0 %}Nonstop{% elif flight.stops == 1 %}1 stop{% else %}{{ flight.stops }} stops{% endif %} · {{ flight.currency }} {{ flight.price }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% for flight in round_trip_results.returns %}
+        <div class="return-itinerary" data-itinerary-id="{{ flight.ignav_id }}"{% if not loop.first %} hidden{% endif %}>
+            {{ flight_summary(flight, "Return") }}
+            <details class="flight-details">
+                <summary><span class="visually-hidden">Return flight details</span></summary>
+                {{ leg_details(flight, "Return") }}
+                {{ baggage_details(flight.baggage) }}
+            </details>
+        </div>
         {% endfor %}
-    </table>
+        <p class="trip-total">Estimated round-trip total: <strong>{% if round_trip_results.departures[0].currency == round_trip_results.returns[0].currency %}{{ round_trip_results.departures[0].currency }} {{ "%g"|format(round_trip_results.departures[0].price + round_trip_results.returns[0].price) }}{% else %}{{ round_trip_results.departures[0].currency }} {{ round_trip_results.departures[0].price }} + {{ round_trip_results.returns[0].currency }} {{ round_trip_results.returns[0].price }}{% endif %}</strong></p>
+        <p class="fare-estimate-note">Estimate from separate one-way fares. The seller may charge a different total, and the flights may require separate bookings.</p>
+        <form action="{{ url_for('booking_links') }}" method="post" class="booking-form">
+            <input type="hidden" name="departure_ignav_id" value="{{ round_trip_results.departures[0].ignav_id }}">
+            <input type="hidden" name="return_ignav_id" value="{{ round_trip_results.returns[0].ignav_id }}">
+            <button type="submit">View booking options</button>
+        </form>
+    </section>
+    {% else %}
+    <p>No flights found for both legs of this round trip.</p>
     {% endif %}
+    {% elif results %}
+    {% for flight in results %}
+    <section class="flight-option">
+        {{ flight_summary(flight, "Departure", true) }}
+        <details class="flight-details">
+            <summary><span class="visually-hidden">Flight details</span></summary>
+            {{ leg_details(flight, "Departure") }}
+            {{ baggage_details(flight.baggage) }}
+        </details>
+        <form action="{{ url_for('booking_links') }}" method="post" class="booking-form">
+            <input type="hidden" name="ignav_id" value="{{ flight.ignav_id }}">
+            <button type="submit">View booking options</button>
+        </form>
+    </section>
+    {% endfor %}
     {% else %}
     <p>No flights found.</p>
     {% endif %}
 
     <a href="/">New search</a>
+    <script>
+        var departureChoice = document.querySelector(".departure-choice");
+        var returnChoice = document.querySelector(".return-choice");
+        if (departureChoice && returnChoice) {
+            var departureId = document.querySelector('input[name="departure_ignav_id"]');
+            var returnId = document.querySelector('input[name="return_ignav_id"]');
+            var totalPrice = document.querySelector(".trip-total strong");
+            var departureItineraries = document.querySelectorAll(".departure-itinerary");
+            var returnItineraries = document.querySelectorAll(".return-itinerary");
+
+            function updateItineraries(choice, itineraries) {
+                itineraries.forEach(function (itinerary) {
+                    var selected = itinerary.dataset.itineraryId === choice.value;
+                    itinerary.hidden = !selected;
+                    if (selected) {
+                        var details = itinerary.querySelector(".flight-details");
+                        if (details) {
+                            details.open = false;
+                        }
+                    }
+                });
+            }
+
+            function formatPrice(price) {
+                return Number.isInteger(price) ? String(price) : price.toFixed(2);
+            }
+
+            function updateSelection() {
+                var selectedDeparture = departureChoice.selectedOptions[0];
+                var selectedReturn = returnChoice.selectedOptions[0];
+                departureId.value = selectedDeparture.value;
+                returnId.value = selectedReturn.value;
+                updateItineraries(departureChoice, departureItineraries);
+                updateItineraries(returnChoice, returnItineraries);
+
+                var departurePrice = Number(selectedDeparture.dataset.price);
+                var returnPrice = Number(selectedReturn.dataset.price);
+                if (selectedDeparture.dataset.currency === selectedReturn.dataset.currency) {
+                    totalPrice.textContent = selectedDeparture.dataset.currency + " "
+                        + formatPrice(departurePrice + returnPrice);
+                } else {
+                    totalPrice.textContent = selectedDeparture.dataset.currency + " "
+                        + selectedDeparture.dataset.price + " + "
+                        + selectedReturn.dataset.currency + " " + selectedReturn.dataset.price;
+                }
+            }
+
+            departureChoice.addEventListener("change", updateSelection);
+            returnChoice.addEventListener("change", updateSelection);
+            updateSelection();
+        }
+    </script>
 </body>
 </html>

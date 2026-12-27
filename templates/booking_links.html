@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking options</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Booking options</h1>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% elif booking_options %}
+    {% for option in booking_options %}
+    <section class="flight-option">
+        <h2>Book {{ option.display_label or option.legs | join(" + ") | replace("outbound", "departure") | replace("inbound", "return") }}</h2>
+        {% for link in option.links %}
+        <p>
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                {{ link.provider_name }}{% if link.fare_name %} — {{ link.fare_name }}{% endif %}
+            </a>
+            {% if link.price %} · {{ link.price.currency }} {{ link.price.amount }}{% endif %}
+            {% if link.specificity == "exact_flight" %} · Selected flights
+            {% elif link.specificity == "search_results" %} · Select the flight on the seller's site
+            {% endif %}
+        </p>
+        {% endfor %}
+    </section>
+    {% endfor %}
+    <p>Prices and seat availability can change. Confirm the flight details and total with the seller.</p>
+    <p>If multiple booking groups are shown, complete a purchase for each group.</p>
+    {% if separate_legs %}
+    <p>Departure and return are booked as separate one-way trips.</p>
+    {% endif %}
+    {% else %}
+    <p>No booking links were found for this itinerary. Try searching again for current options.</p>
+    {% endif %}
+    {% if missing_booking_groups %}
+    <p>No booking links found for: {{ missing_booking_groups | join(", ") }}.</p>
+    {% endif %}
+    <a href="/">New search</a>
+</body>
+</html>

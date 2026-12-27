@@ -1,10 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", "Segoe UI", sans-serif;
     background-color: #f4f6f8;
     color: #222;
     max-width: 800px;
     margin: 40px auto;
     padding: 0 16px;
+}
+
+input, select, button, textarea {
+    font-family: inherit;
 }
 
 h1, h2 {
@@ -13,6 +19,10 @@ h1, h2 {
 
 .search-title {
     text-align: center;
+}
+
+.search-page {
+    max-width: 1500px;
 }
 
 form {
@@ -35,6 +45,423 @@ form > input, form > select, .date-field {
 form > button {
     flex-shrink: 0;
     white-space: nowrap;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns:
+        minmax(76px, 1fr)
+        minmax(76px, 1fr)
+        minmax(100px, 1.2fr)
+        minmax(100px, 1.2fr)
+        minmax(145px, 1.7fr)
+        minmax(90px, 1fr)
+        auto;
+    gap: 8px;
+    align-items: end;
+}
+
+.search-form > input, .search-form > .date-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.search-form > input, .date-field input {
+    padding: 10px 6px;
+    font-size: 13px;
+}
+
+.search-form > input, .date-field input, .sort-field select,
+.traveler-picker > summary, .search-form > button {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+.traveler-picker {
+    position: relative;
+    min-width: 0;
+}
+
+.traveler-picker > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 10px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.traveler-picker > summary::-webkit-details-marker {
+    display: none;
+}
+
+.traveler-picker > summary #traveler-summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.traveler-picker > summary svg {
+    width: 18px;
+    height: 18px;
+    fill: #1a3a5c;
+    flex-shrink: 0;
+}
+
+.summary-chevron {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-right: 1px solid #526579;
+    border-bottom: 1px solid #526579;
+    transform: rotate(45deg);
+}
+
+.traveler-picker[open] .summary-chevron {
+    margin-top: 7px;
+    transform: rotate(225deg);
+}
+
+.traveler-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    padding: 16px;
+    border: 1px solid #d7dde5;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 8px 24px rgba(26, 58, 92, 0.18);
+    box-sizing: border-box;
+}
+
+.traveler-help {
+    margin: 0 0 8px;
+    color: #526579;
+    font-size: 14px;
+}
+
+.traveler-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.traveler-box legend {
+    padding: 0 0 4px;
+    color: #1a3a5c;
+    font-weight: bold;
+}
+
+.passenger-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.passenger-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-weight: bold;
+}
+
+.passenger-row small {
+    color: #758294;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.passenger-stepper {
+    display: grid;
+    grid-template-columns: 32px 36px 32px;
+    align-items: center;
+    gap: 8px;
+}
+
+.passenger-stepper input {
+    width: 100%;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    appearance: textfield;
+}
+
+.passenger-stepper input::-webkit-inner-spin-button,
+.passenger-stepper input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.step-button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #1a73e8;
+    border-radius: 50%;
+    background-color: white;
+    color: #1a73e8;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.step-button:disabled {
+    border-color: #cbd2da;
+    color: #aab3bf;
+    cursor: default;
+}
+
+.step-button:hover:not(:disabled) {
+    background-color: #edf5ff;
+}
+
+.cabin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.cabin-field select, .sort-field select {
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+}
+
+.traveler-summary {
+    margin: 10px 0 0;
+    color: #526579;
+    font-size: 12px;
+}
+
+.traveler-error {
+    margin: 4px 0 0;
+    color: #b42318;
+    font-size: 13px;
+}
+
+.search-form > button {
+    justify-self: end;
+}
+
+.flight-option {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 20px 0;
+    padding: 16px;
+}
+
+.itinerary-label {
+    color: #526579;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.flight-overview {
+    align-items: center;
+    display: flex;
+    gap: 18px;
+    padding: 4px 0 12px;
+}
+
+.flight-endpoint {
+    min-width: 64px;
+}
+
+.flight-endpoint strong {
+    color: #1a3a5c;
+    display: block;
+    font-size: 20px;
+}
+
+.flight-endpoint span {
+    color: #526579;
+    font-size: 12px;
+}
+
+.flight-duration {
+    color: #526579;
+    flex: 1;
+    font-size: 12px;
+    min-width: 72px;
+    text-align: center;
+}
+
+.flight-duration-line {
+    background-color: #cbd3dc;
+    display: block;
+    height: 1px;
+    margin: 6px 0;
+    position: relative;
+}
+
+.flight-duration-line::after {
+    background-color: #1a73e8;
+    border-radius: 50%;
+    content: "";
+    height: 7px;
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+}
+
+.flight-price {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.flight-price span {
+    color: #526579;
+    display: block;
+    font-size: 12px;
+}
+
+.flight-price strong {
+    color: #1a3a5c;
+    font-size: 17px;
+}
+
+.flight-details {
+    text-align: right;
+}
+
+.flight-details > summary {
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    list-style: none;
+    width: 36px;
+}
+
+.flight-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.flight-details > summary::before {
+    border-bottom: 2px solid #526579;
+    border-right: 2px solid #526579;
+    content: "";
+    height: 8px;
+    transform: rotate(45deg);
+    transition: transform 150ms ease;
+    width: 8px;
+}
+
+.flight-details[open] > summary::before {
+    transform: rotate(225deg);
+}
+
+.flight-details > summary:hover {
+    background-color: #f0f4f8;
+}
+
+.flight-details > .leg-details,
+.flight-details > .baggage-details {
+    text-align: left;
+}
+
+.visually-hidden {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.flight-option h2 {
+    margin-top: 0;
+}
+
+.leg-details {
+    border-bottom: 1px solid #e2e7ec;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+}
+
+.leg-details h3 {
+    color: #1a3a5c;
+    margin-bottom: 6px;
+}
+
+.segment-list {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+}
+
+.flight-segment {
+    background-color: #f7f9fb;
+    border-radius: 6px;
+    margin: 8px 0;
+    padding: 10px;
+}
+
+.flight-segment p {
+    margin: 6px 0;
+}
+
+.connection-details {
+    color: #8a4b08;
+    font-weight: bold;
+}
+
+.baggage-details {
+    margin: 12px 0;
+}
+
+.flight-option label {
+    display: block;
+    font-weight: bold;
+}
+
+.flight-option select {
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.booking-form {
+    margin-top: 12px;
+}
+
+.trip-total {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.fare-estimate-note {
+    color: #526579;
+    font-size: 12px;
 }
 
 input, select, button {
@@ -110,4 +537,53 @@ a {
 
 .secondary-button {
     background-color: #526579;
+}
+
+@media (max-width: 700px) {
+    .search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .traveler-picker {
+        grid-column: 1 / -1;
+    }
+
+    .traveler-popover {
+        left: 0;
+        right: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .traveler-picker {
+        grid-column: auto;
+    }
+
+    .flight-option {
+        padding: 12px;
+    }
+
+    .flight-overview {
+        gap: 8px;
+    }
+
+    .flight-endpoint {
+        min-width: 52px;
+    }
+
+    .flight-endpoint strong {
+        font-size: 18px;
+    }
+
+    .flight-duration {
+        min-width: 55px;
+    }
+
+    .flight-price strong {
+        font-size: 15px;
+    }
 }

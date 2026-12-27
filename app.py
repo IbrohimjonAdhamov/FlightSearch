@@ -8,7 +8,7 @@ import sqlite3
 from flask import Flask, redirect, render_template, request, session, url_for
 from search import VALID_SORT_FIELDS, search_flights, to_airport_code, is_valid_date
 import requests
-from live import fetch_live_flights
+from live import fetch_booking_links, fetch_live_flights
 
 app = Flask(__name__)
 os.makedirs(app.instance_path, exist_ok=True)
@@ -134,6 +134,7 @@ def find_flight():
     date = request.args.get("date", "")
     sort_by = request.args.get("sort_by", "price")
     return_date = request.args.get("return_date", "")
+    cabin_class = request.args.get("cabin_class", "economy")
 
     if not origin or not destination:
         return render_template("results.html", results=[], error="Origin and destination are required."), 400
@@ -148,17 +149,112 @@ def find_flight():
         return render_template("results.html", results=[], error="Return date is before departure date."), 400
     if sort_by not in VALID_SORT_FIELDS:
         return render_template("results.html", results=[], error="Invalid sort option."), 400
+    if cabin_class not in {"economy", "business"}:
+        return render_template("results.html", results=[], error="Invalid cabin class."), 400
 
-    return_results = []
     try:
-        live = fetch_live_flights(origin, destination, date)
-        results = search_flights(live, origin, destination, date, sorting_by=sort_by)
+        adults = int(request.args.get("adults", "1"))
+        children = int(request.args.get("children", "0"))
+        infants_in_seat = int(request.args.get("infants_in_seat", "0"))
+        infants_on_lap = int(request.args.get("infants_on_lap", "0"))
+    except ValueError:
+        return render_template("results.html", results=[], error="Passenger counts must be whole numbers."), 400
+
+    passenger_counts = (adults, children, infants_in_seat, infants_on_lap)
+    if adults < 1 or any(count < 0 for count in passenger_counts[1:]):
+        return render_template("results.html", results=[], error="Enter at least one adult and non-negative passenger counts."), 400
+    if sum(passenger_counts) > 9:
+        return render_template("results.html", results=[], error="A search can include at most 9 travelers."), 400
+    if infants_on_lap > adults:
+        return render_template("results.html", results=[], error="Lap infants cannot outnumber adults."), 400
+
+    round_trip_results = None
+    search_options = {
+        "adults": adults,
+        "children": children,
+        "infants_in_seat": infants_in_seat,
+        "infants_on_lap": infants_on_lap,
+        "cabin_class": cabin_class,
+    }
+    try:
+        live = fetch_live_flights(origin, destination, date, **search_options)
+        results = search_flights(
+            live, origin, destination, date, sorting_by=sort_by
+        )
         if return_date:
-            live = fetch_live_flights(destination, origin, return_date)
-            return_results = search_flights(live, destination, origin, return_date, sorting_by=sort_by)
+            return_live = fetch_live_flights(
+                destination, origin, return_date, **search_options
+            )
+            return_results = search_flights(
+                return_live,
+                destination,
+                origin,
+                return_date,
+                sorting_by=sort_by,
+            )
+            round_trip_results = {
+                "departures": results,
+                "returns": return_results,
+            }
+            results = []
     except (requests.RequestException, RuntimeError):
         return render_template("results.html", results=[], error="Flight service is unavailable. Try again later."), 502
-    return render_template("results.html", results=results, return_results=return_results)
+    return render_template(
+        "results.html",
+        results=results,
+        round_trip_results=round_trip_results,
+    )
+
+
+@app.route("/booking-links", methods=["POST"])
+def booking_links():
+    ignav_id = request.form.get("ignav_id", "").strip()
+    departure_id = request.form.get("departure_ignav_id", "").strip()
+    return_id = request.form.get("return_ignav_id", "").strip()
+    if not ignav_id and not (departure_id and return_id):
+        return render_template(
+            "booking_links.html",
+            error="Select a flight before requesting booking links.",
+            booking_options=[],
+            missing_booking_groups=[],
+            separate_legs=False,
+        ), 400
+
+    try:
+        if departure_id and return_id:
+            booking_options = []
+            missing_booking_groups = []
+            for label, selected_id in (
+                ("Departure", departure_id),
+                ("Return", return_id),
+            ):
+                data = fetch_booking_links(selected_id)
+                if not data["booking_options"]:
+                    missing_booking_groups.append(label)
+                    continue
+                for option in data["booking_options"]:
+                    option["display_label"] = label
+                    booking_options.append(option)
+        else:
+            data = fetch_booking_links(ignav_id)
+            booking_options = data["booking_options"]
+            missing_booking_groups = []
+    except (requests.RequestException, RuntimeError):
+        return render_template(
+            "booking_links.html",
+            error="Booking links are unavailable. Try again later.",
+            booking_options=[],
+            missing_booking_groups=[],
+            separate_legs=False,
+        ), 502
+
+    return render_template(
+        "booking_links.html",
+        error=None,
+        booking_options=booking_options,
+        missing_booking_groups=missing_booking_groups,
+        separate_legs=bool(departure_id and return_id),
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
