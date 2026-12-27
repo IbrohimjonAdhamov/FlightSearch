@@ -52,5 +52,6 @@ infants with or without their own seat. Traveler/ticket and seat totals are
 calculated from those counts. Searches allow at most 9 travelers.
 
 Origin and destination autocomplete searches the flight provider's airport
-catalog by airport, city, or country. Select a suggested airport to search
-using its IATA code, or enter a 3-letter airport or metro code directly.
+catalog by airport, city, or country. Country searches suggest cities first;
+select a city to see its airports, then select an airport to search using its
+IATA code. You can also enter a 3-letter airport or metro code directly.

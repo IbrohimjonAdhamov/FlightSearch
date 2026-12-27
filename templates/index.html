@@ -202,13 +202,15 @@
                 input: document.querySelector('[name="origin"]'),
                 wrapper: document.querySelector('[name="origin"]').parentElement,
                 options: document.querySelector("#origin-suggestions"),
-                activeIndex: -1
+                activeIndex: -1,
+                searchAsCity: false
             },
             {
                 input: document.querySelector('[name="destination"]'),
                 wrapper: document.querySelector('[name="destination"]').parentElement,
                 options: document.querySelector("#destination-suggestions"),
-                activeIndex: -1
+                activeIndex: -1,
+                searchAsCity: false
             }
         ];
 
@@ -227,6 +229,12 @@
         }
 
         function chooseAirport(field, option) {
+            if (option.dataset.kind === "city") {
+                field.searchAsCity = true;
+                field.input.value = option.dataset.city;
+                field.input.dispatchEvent(new Event("input", { bubbles: true }));
+                return;
+            }
             field.input.value = option.dataset.code;
             field.input.setCustomValidity("");
             closeAirportSuggestions(field);
@@ -252,12 +260,14 @@
         airportFields.forEach(function (field) {
             field.input.addEventListener("input", function () {
                 var query = field.input.value.trim();
+                var searchAsCity = field.searchAsCity;
+                field.searchAsCity = false;
                 field.input.setCustomValidity("");
                 window.clearTimeout(field.timer);
                 field.options.replaceChildren();
                 closeAirportSuggestions(field);
 
-                if (query.length < 2 || /^[a-z]{3}$/i.test(query)) {
+                if (query.length < 2 || (/^[a-z]{3}$/i.test(query) && !searchAsCity)) {
                     return;
                 }
 
@@ -269,18 +279,26 @@
                             throw new Error("Airport lookup request failed");
                         }
                         return response.json();
-                    }).then(function (airports) {
+                    }).then(function (suggestions) {
                         if (field.input.value.trim() !== query) {
                             return;
                         }
-                        airports.forEach(function (airport, index) {
+                        suggestions.forEach(function (suggestion, index) {
                             var option = document.createElement("li");
                             option.id = field.options.id + "-option-" + index;
                             option.setAttribute("role", "option");
                             option.setAttribute("aria-selected", "false");
-                            option.dataset.code = airport.code;
-                            option.textContent = airport.city + ", " + airport.country
-                                + " — " + airport.name + " (" + airport.code + ")";
+                            option.dataset.kind = suggestion.kind || "airport";
+                            if (suggestion.kind === "city") {
+                                option.dataset.city = suggestion.city;
+                                option.textContent = suggestion.city + ", "
+                                    + suggestion.country + " — choose an airport";
+                            } else {
+                                option.dataset.code = suggestion.code;
+                                option.textContent = suggestion.city + ", "
+                                    + suggestion.country + " — " + suggestion.name
+                                    + " (" + suggestion.code + ")";
+                            }
                             field.options.appendChild(option);
                         });
                         if (field.options.childElementCount) {

@@ -170,6 +170,44 @@ class FlightSearchTests(unittest.TestCase):
         self.assertEqual(response.json[0]["code"], "CDG")
         fetch.assert_called_once_with("Paris", limit=10)
 
+    @patch("app.fetch_airports")
+    def test_country_search_suggests_unique_cities_in_that_country(self, fetch):
+        fetch.return_value = [
+            {
+                "code": "CDG",
+                "name": "Charles de Gaulle Airport",
+                "city": "Paris",
+                "country": "FR",
+            },
+            {
+                "code": "ORY",
+                "name": "Orly Airport",
+                "city": "Paris",
+                "country": "FR",
+            },
+            {
+                "code": "LYS",
+                "name": "Lyon Airport",
+                "city": "Lyon",
+                "country": "FR",
+            },
+            {
+                "code": "JFK",
+                "name": "John F. Kennedy International Airport",
+                "city": "New York",
+                "country": "US",
+            },
+        ]
+
+        response = self.client.get("/airport-search?q=France")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, [
+            {"kind": "city", "city": "Paris", "country": "France"},
+            {"kind": "city", "city": "Lyon", "country": "France"},
+        ])
+        fetch.assert_called_once_with("France", limit=50)
+
     def test_airport_lookup_uses_provider_and_caches_results(self):
         cache_key = ("san fran", 5)
         AIRPORT_CACHE.pop(cache_key, None)

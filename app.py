@@ -10,6 +10,7 @@ import time
 from urllib.parse import urlsplit
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
+import pycountry
 from search import VALID_SORT_FIELDS, search_flights, to_airport_code, is_valid_date
 import requests
 from live import (
@@ -244,10 +245,35 @@ def airport_search():
         return jsonify({"error": "Hourly provider request limit reached."}), 429
 
     try:
-        airports = fetch_airports(query, limit=10)
+        country = pycountry.countries.lookup(query)
+    except LookupError:
+        country = None
+
+    try:
+        airports = fetch_airports(
+            country.name if country else query,
+            limit=50 if country else 10,
+        )
     except (requests.RequestException, RuntimeError):
         app.logger.exception("Airport lookup failed")
         return jsonify({"error": "Airport suggestions are unavailable."}), 502
+
+    if country:
+        cities = {}
+        for airport in airports:
+            try:
+                airport_country = pycountry.countries.lookup(airport["country"])
+            except LookupError:
+                continue
+            if airport_country.alpha_2 == country.alpha_2:
+                city = airport["city"].strip()
+                if city:
+                    cities.setdefault(city.casefold(), city)
+        if cities:
+            return jsonify([
+                {"kind": "city", "city": city, "country": country.name}
+                for city in cities.values()
+            ])
     return jsonify(airports)
 
 
