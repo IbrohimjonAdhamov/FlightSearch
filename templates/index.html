@@ -218,10 +218,18 @@
             field.activeIndex = -1;
         }
 
+        function openAirportSuggestions(field) {
+            if (field.options.childElementCount) {
+                field.options.hidden = false;
+                field.input.setAttribute("aria-expanded", "true");
+            }
+        }
+
         function chooseAirport(field, option) {
             field.input.value = option.dataset.code;
             field.input.setCustomValidity("");
             closeAirportSuggestions(field);
+            field.options.replaceChildren();
         }
 
         function setActiveAirport(field, index) {
@@ -275,8 +283,7 @@
                             field.options.appendChild(option);
                         });
                         if (field.options.childElementCount) {
-                            field.options.hidden = false;
-                            field.input.setAttribute("aria-expanded", "true");
+                            openAirportSuggestions(field);
                         }
                     }).catch(function () {
                         if (field.input.value.trim() === query) {
@@ -286,6 +293,11 @@
                         }
                     });
                 }, 300);
+            });
+
+            field.input.addEventListener("focus", function () {
+                window.clearTimeout(field.blurTimer);
+                openAirportSuggestions(field);
             });
 
             field.input.addEventListener("keydown", function (event) {
@@ -318,7 +330,7 @@
             });
 
             field.input.addEventListener("blur", function () {
-                window.setTimeout(function () {
+                field.blurTimer = window.setTimeout(function () {
                     closeAirportSuggestions(field);
                 }, 0);
             });
