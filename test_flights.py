@@ -1,9 +1,10 @@
 import json
 import os
+import tempfile
 import unittest
 from unittest.mock import Mock, call, patch
 
-from app import app
+from app import app, init_db
 from live import (
     AIRPORT_CACHE,
     CACHE,
@@ -54,11 +55,85 @@ def make_flight(origin, destination, date, airline, price, ignav_id, departure_t
 
 class FlightSearchTests(unittest.TestCase):
     def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.original_database = app.config["DATABASE"]
+        self.original_secret_key = app.config["SECRET_KEY"]
+        self.original_request_limit = app.config["PROVIDER_REQUEST_LIMIT"]
+        app.config["DATABASE"] = os.path.join(self.temp_dir.name, "users.sqlite3")
+        app.config["SECRET_KEY"] = "test-secret"
+        app.config["PROVIDER_REQUEST_LIMIT"] = 10
         app.config["TESTING"] = True
+        init_db()
         self.client = app.test_client()
+        with self.client.session_transaction() as user_session:
+            user_session["user_email"] = "test@example.com"
 
     def tearDown(self):
+        app.config["DATABASE"] = self.original_database
+        app.config["SECRET_KEY"] = self.original_secret_key
+        app.config["PROVIDER_REQUEST_LIMIT"] = self.original_request_limit
         app.config["TESTING"] = False
+        self.temp_dir.cleanup()
+
+    def test_signed_out_users_cannot_access_provider_endpoints(self):
+        client = app.test_client()
+
+        airport_response = client.get("/airport-search?q=Paris")
+        search_response = client.get(
+            "/search?origin=TAS&destination=IST&date=2027-01-20"
+        )
+        booking_response = client.post(
+            "/booking-links", data={"ignav_id": "selected-itinerary"}
+        )
+
+        self.assertEqual(airport_response.status_code, 401)
+        self.assertEqual(search_response.status_code, 302)
+        self.assertIn("/login?next=", search_response.location)
+        self.assertEqual(booking_response.status_code, 302)
+
+    def test_search_page_prompts_signed_out_users_to_log_in(self):
+        response = app.test_client().get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Log in or sign up to search flights", response.data)
+        self.assertNotIn(b'class="search-form"', response.data)
+
+    @patch("app.fetch_live_flights")
+    @patch("app.fetch_airports", return_value=[])
+    def test_provider_budget_is_shared_per_user_across_endpoints(
+        self, fetch_airports_mock, fetch_live_mock
+    ):
+        app.config["PROVIDER_REQUEST_LIMIT"] = 2
+        self.client.get("/airport-search?q=Paris")
+        self.client.get("/airport-search?q=London")
+
+        blocked = self.client.get(
+            "/search?origin=TAS&destination=IST&date=2027-01-20"
+        )
+
+        self.assertEqual(blocked.status_code, 429)
+        fetch_live_mock.assert_not_called()
+        fetch_airports_mock.assert_called_once()
+
+        other_client = app.test_client()
+        with other_client.session_transaction() as user_session:
+            user_session["user_email"] = "other@example.com"
+        other_user_response = other_client.get("/airport-search?q=Tokyo")
+        self.assertEqual(other_user_response.status_code, 200)
+
+    def test_login_rejects_external_next_url(self):
+        self.client.post(
+            "/signup",
+            data={"email": "user@example.com", "password": "correct horse"},
+        )
+        self.client.post("/logout")
+        response = self.client.post(
+            "/login?next=https://example.com",
+            data={"email": "user@example.com", "password": "correct horse"},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.location, "/")
 
     def test_search_form_groups_passengers_before_sorting(self):
         response = self.client.get("/")

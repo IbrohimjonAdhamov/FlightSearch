@@ -1,10 +1,13 @@
 from datetime import datetime
 from contextlib import closing
+from functools import wraps
 import json
 import os
 import re
 import secrets
 import sqlite3
+import time
+from urllib.parse import urlsplit
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from search import VALID_SORT_FIELDS, search_flights, to_airport_code, is_valid_date
@@ -45,6 +48,7 @@ app.config["DATABASE"] = os.environ.get(
     "DATABASE_PATH",
     os.path.join(app.instance_path, "users.sqlite3"),
 )
+app.config["PROVIDER_REQUEST_LIMIT"] = 10
 
 
 def init_db():
@@ -62,9 +66,76 @@ def init_db():
                 )
                 """
             )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS provider_usage (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_email TEXT NOT NULL,
+                    requested_at REAL NOT NULL,
+                    units INTEGER NOT NULL
+                )
+                """
+            )
 
 
 init_db()
+
+
+def safe_next_url(target):
+    if not target or "\\" in target or not target.startswith("/") or target.startswith("//"):
+        return None
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc:
+        return None
+    return target
+
+
+def login_required(json_response=False):
+    def decorator(view):
+        @wraps(view)
+        def wrapped(*args, **kwargs):
+            if session.get("user_email"):
+                return view(*args, **kwargs)
+            if json_response:
+                return jsonify({"error": "Log in to use flight search."}), 401
+            return redirect(url_for("login", next=request.full_path))
+
+        return wrapped
+
+    return decorator
+
+
+def consume_provider_budget(units=1):
+    user_email = session.get("user_email")
+    if not user_email:
+        return False
+
+    now = time.time()
+    cutoff = now - 3600
+    with closing(sqlite3.connect(app.config["DATABASE"], timeout=5)) as db:
+        with db:
+            db.execute(
+                "DELETE FROM provider_usage WHERE requested_at <= ?",
+                (cutoff,),
+            )
+            current_usage = db.execute(
+                """
+                SELECT COALESCE(SUM(units), 0)
+                FROM provider_usage
+                WHERE user_email = ? AND requested_at > ?
+                """,
+                (user_email, cutoff),
+            ).fetchone()[0]
+            if current_usage + units > app.config["PROVIDER_REQUEST_LIMIT"]:
+                return False
+            db.execute(
+                """
+                INSERT INTO provider_usage (user_email, requested_at, units)
+                VALUES (?, ?, ?)
+                """,
+                (user_email, now, units),
+            )
+    return True
 
 
 @app.route("/")
@@ -108,6 +179,7 @@ def signup():
 def login():
     error = None
     email = ""
+    next_url = request.values.get("next", "")
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
@@ -125,9 +197,11 @@ def login():
         else:
             session.clear()
             session["user_email"] = user["email"]
-            return redirect(url_for("hello"))
+            return redirect(safe_next_url(next_url) or url_for("hello"))
 
-    return render_template("login.html", error=error, email=email)
+    return render_template(
+        "login.html", error=error, email=email, next_url=next_url
+    )
 
 
 @app.route("/logout", methods=["POST"])
@@ -159,12 +233,15 @@ def parse_flight_signature(value):
 
 
 @app.route("/airport-search")
+@login_required(json_response=True)
 def airport_search():
     query = request.args.get("q", "").strip()
     if len(query) < 2:
         return jsonify([])
     if len(query) > 100:
         return jsonify({"error": "Search text is too long."}), 400
+    if not consume_provider_budget():
+        return jsonify({"error": "Hourly provider request limit reached."}), 429
 
     try:
         airports = fetch_airports(query, limit=10)
@@ -175,6 +252,7 @@ def airport_search():
 
 
 @app.route("/search")
+@login_required()
 def find_flight():
     origin = request.args.get("origin", "")
     destination = request.args.get("destination", "")
@@ -217,6 +295,14 @@ def find_flight():
     if infants_on_lap > adults:
         return render_template("results.html", results=[], error="Lap infants cannot outnumber adults."), 400
 
+    provider_units = 2 if return_date else 1
+    if not consume_provider_budget(provider_units):
+        return render_template(
+            "results.html",
+            results=[],
+            error="Hourly provider request limit reached. Try again later.",
+        ), 429
+
     round_trip_results = None
     search_options = {
         "adults": adults,
@@ -257,6 +343,7 @@ def find_flight():
 
 
 @app.route("/booking-links", methods=["POST"])
+@login_required()
 def booking_links():
     ignav_id = request.form.get("ignav_id", "").strip()
     departure_id = request.form.get("departure_ignav_id", "").strip()
@@ -269,6 +356,16 @@ def booking_links():
             missing_booking_groups=[],
             separate_legs=False,
         ), 400
+
+    provider_units = 3 if departure_id and return_id else 1
+    if not consume_provider_budget(provider_units):
+        return render_template(
+            "booking_links.html",
+            error="Hourly provider request limit reached. Try again later.",
+            booking_options=[],
+            missing_booking_groups=[],
+            separate_legs=bool(departure_id and return_id),
+        ), 429
 
     round_trip_note = None
     if departure_id and return_id:

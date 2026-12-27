@@ -18,6 +18,7 @@
         {% endif %}
     </nav>
     <h1 class="search-title">Flight Search</h1>
+    {% if user_email %}
     <form action="/search" method="get" class="search-form">
         <div class="airport-field">
             <input type="text" name="origin" placeholder="From" aria-label="Origin city or airport code" aria-autocomplete="list" aria-controls="origin-suggestions" aria-expanded="false" autocomplete="off" required>
@@ -358,5 +359,8 @@
             }
         });
     </script>
+    {% else %}
+    <p>Log in or sign up to search flights and view booking options.</p>
+    {% endif %}
 </body>
 </html>

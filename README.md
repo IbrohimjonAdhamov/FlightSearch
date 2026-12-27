@@ -25,6 +25,10 @@ set `DATABASE_PATH` to a file on its mounted disk (for example,
 Flight searches also use your provider API key, so monitor its usage before
 sharing the public URL widely.
 
+Live flight searches, airport suggestions, and booking lookups require a signed-in
+account. Each account can use up to 10 provider request units in a rolling hour;
+round-trip searches and booking lookups count for the provider calls they may make.
+
 ## Flight results
 
 Set `IGNAV_API_KEY` in the environment (or a local `.env` file) to enable live

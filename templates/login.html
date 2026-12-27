@@ -9,6 +9,7 @@
     <h1>Log in</h1>
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
     <form class="auth-form" action="{{ url_for('login') }}" method="post">
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
         <label for="email">Email</label>
         <input id="email" type="email" name="email" value="{{ email }}" autocomplete="email" required>
         <label for="password">Password</label>
