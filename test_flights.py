@@ -95,8 +95,8 @@ class FlightSearchTests(unittest.TestCase):
         response = app.test_client().get("/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Log in or sign up to search flights", response.data)
-        self.assertNotIn(b'class="search-form"', response.data)
+        self.assertIn(b"Log in or sign up before searching flights", response.data)
+        self.assertIn(b'class="search-form"', response.data)
 
     @patch("app.fetch_live_flights")
     @patch("app.fetch_airports", return_value=[])

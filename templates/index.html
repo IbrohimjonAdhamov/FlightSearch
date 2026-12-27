@@ -18,7 +18,9 @@
         {% endif %}
     </nav>
     <h1 class="search-title">Flight Search</h1>
-    {% if user_email %}
+    {% if not user_email %}
+    <p role="status">Log in or sign up before searching flights. Airport and city suggestions are available after you log in.</p>
+    {% endif %}
     <form action="/search" method="get" class="search-form">
         <div class="airport-field">
             <input type="text" name="origin" placeholder="From" aria-label="Origin city or airport code" aria-autocomplete="list" aria-controls="origin-suggestions" aria-expanded="false" autocomplete="off" required>
@@ -102,6 +104,7 @@
 
     </form>
     <script>
+        var userSignedIn = {{ "true" if user_email else "false" }};
         var passengerForm = document.querySelector(".search-form");
         var adultsInput = document.querySelector("#adults");
         var childrenInput = document.querySelector("#children");
@@ -306,9 +309,13 @@
                         }
                     }).catch(function () {
                         if (field.input.value.trim() === query) {
-                            field.input.setCustomValidity(
-                                "Airport suggestions are unavailable. Enter a 3-letter IATA code instead."
-                            );
+                            if (userSignedIn) {
+                                field.input.setCustomValidity(
+                                    "Airport suggestions are unavailable. Enter a 3-letter IATA code instead."
+                                );
+                            } else {
+                                field.input.setCustomValidity("");
+                            }
                         }
                     });
                 }, 300);
@@ -364,6 +371,11 @@
         });
 
         passengerForm.addEventListener("submit", function (event) {
+            if (!userSignedIn) {
+                event.preventDefault();
+                window.location.href = "{{ url_for('login') }}";
+                return;
+            }
             for (var index = 0; index < airportFields.length; index += 1) {
                 var input = airportFields[index].input;
                 if (!/^[a-z]{3}$/i.test(input.value.trim())) {
@@ -377,8 +389,5 @@
             }
         });
     </script>
-    {% else %}
-    <p>Log in or sign up to search flights and view booking options.</p>
-    {% endif %}
 </body>
 </html>
