@@ -66,21 +66,67 @@ form > button {
     align-items: end;
 }
 
-.search-form > input, .search-form > .date-field {
+.search-form > input, .search-form > .airport-field, .search-form > .date-field {
     width: 100%;
     min-width: 0;
 }
 
-.search-form > input, .date-field input {
+.airport-field {
+    position: relative;
+    min-width: 0;
+}
+
+.search-form > input, .airport-field input, .date-field input {
     padding: 10px 5px;
     font-size: 13px;
 }
 
-.search-form > input, .date-field input, .sort-field select,
+.search-form > input, .airport-field input, .date-field input, .sort-field select,
 .traveler-picker > summary, .search-form > button {
     height: 40px;
     min-height: 40px;
     box-sizing: border-box;
+}
+
+.airport-field input {
+    width: 100%;
+}
+
+.airport-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    max-height: 240px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #d7dde5;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 8px 24px rgba(26, 58, 92, 0.18);
+    list-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.airport-suggestions[hidden] {
+    display: none;
+}
+
+.airport-suggestions [role="option"] {
+    padding: 12px;
+    border-radius: 4px;
+    color: #222;
+    cursor: pointer;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.airport-suggestions [role="option"]:hover,
+.airport-suggestions [role="option"][aria-selected="true"] {
+    background-color: #edf5ff;
 }
 
 .search-form > button {

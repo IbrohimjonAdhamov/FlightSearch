@@ -19,10 +19,14 @@
     </nav>
     <h1 class="search-title">Flight Search</h1>
     <form action="/search" method="get" class="search-form">
-        <input type="text" name="origin" list="origin-airports" placeholder="From" aria-label="Origin city or airport code" autocomplete="off" required>
-        <datalist id="origin-airports"></datalist>
-        <input type="text" name="destination" list="destination-airports" placeholder="To" aria-label="Destination city or airport code" autocomplete="off" required>
-        <datalist id="destination-airports"></datalist>
+        <div class="airport-field">
+            <input type="text" name="origin" placeholder="From" aria-label="Origin city or airport code" aria-autocomplete="list" aria-controls="origin-suggestions" aria-expanded="false" autocomplete="off" required>
+            <ul id="origin-suggestions" class="airport-suggestions" role="listbox" aria-label="Origin airport suggestions" hidden></ul>
+        </div>
+        <div class="airport-field">
+            <input type="text" name="destination" placeholder="To" aria-label="Destination city or airport code" aria-autocomplete="list" aria-controls="destination-suggestions" aria-expanded="false" autocomplete="off" required>
+            <ul id="destination-suggestions" class="airport-suggestions" role="listbox" aria-label="Destination airport suggestions" hidden></ul>
+        </div>
         <div class="date-field">
             <input id="departure-date" type="text" name="date" placeholder="Depart" aria-label="Departure" required>
         </div>
@@ -195,13 +199,46 @@
         var airportFields = [
             {
                 input: document.querySelector('[name="origin"]'),
-                options: document.querySelector("#origin-airports")
+                wrapper: document.querySelector('[name="origin"]').parentElement,
+                options: document.querySelector("#origin-suggestions"),
+                activeIndex: -1
             },
             {
                 input: document.querySelector('[name="destination"]'),
-                options: document.querySelector("#destination-airports")
+                wrapper: document.querySelector('[name="destination"]').parentElement,
+                options: document.querySelector("#destination-suggestions"),
+                activeIndex: -1
             }
         ];
+
+        function closeAirportSuggestions(field) {
+            field.options.hidden = true;
+            field.input.setAttribute("aria-expanded", "false");
+            field.input.removeAttribute("aria-activedescendant");
+            field.activeIndex = -1;
+        }
+
+        function chooseAirport(field, option) {
+            field.input.value = option.dataset.code;
+            field.input.setCustomValidity("");
+            closeAirportSuggestions(field);
+        }
+
+        function setActiveAirport(field, index) {
+            var options = field.options.querySelectorAll('[role="option"]');
+            if (!options.length) {
+                return;
+            }
+            field.activeIndex = (index + options.length) % options.length;
+            options.forEach(function (option, optionIndex) {
+                var active = optionIndex === field.activeIndex;
+                option.setAttribute("aria-selected", active ? "true" : "false");
+                if (active) {
+                    field.input.setAttribute("aria-activedescendant", option.id);
+                    option.scrollIntoView({ block: "nearest" });
+                }
+            });
+        }
 
         airportFields.forEach(function (field) {
             field.input.addEventListener("input", function () {
@@ -209,6 +246,7 @@
                 field.input.setCustomValidity("");
                 window.clearTimeout(field.timer);
                 field.options.replaceChildren();
+                closeAirportSuggestions(field);
 
                 if (query.length < 2 || /^[a-z]{3}$/i.test(query)) {
                     return;
@@ -226,13 +264,20 @@
                         if (field.input.value.trim() !== query) {
                             return;
                         }
-                        airports.forEach(function (airport) {
-                            var option = document.createElement("option");
-                            option.value = airport.code;
-                            option.label = airport.city + ", " + airport.country
+                        airports.forEach(function (airport, index) {
+                            var option = document.createElement("li");
+                            option.id = field.options.id + "-option-" + index;
+                            option.setAttribute("role", "option");
+                            option.setAttribute("aria-selected", "false");
+                            option.dataset.code = airport.code;
+                            option.textContent = airport.city + ", " + airport.country
                                 + " — " + airport.name + " (" + airport.code + ")";
                             field.options.appendChild(option);
                         });
+                        if (field.options.childElementCount) {
+                            field.options.hidden = false;
+                            field.input.setAttribute("aria-expanded", "true");
+                        }
                     }).catch(function () {
                         if (field.input.value.trim() === query) {
                             field.input.setCustomValidity(
@@ -241,6 +286,49 @@
                         }
                     });
                 }, 300);
+            });
+
+            field.input.addEventListener("keydown", function (event) {
+                if (field.options.hidden) {
+                    return;
+                }
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    var step = event.key === "ArrowDown" ? 1 : -1;
+                    var nextIndex = field.activeIndex + step;
+                    if (field.activeIndex < 0 && step < 0) {
+                        nextIndex = field.options.childElementCount - 1;
+                    }
+                    setActiveAirport(field, nextIndex);
+                } else if (event.key === "Enter" && field.options.childElementCount) {
+                    event.preventDefault();
+                    var selectedIndex = field.activeIndex < 0 ? 0 : field.activeIndex;
+                    chooseAirport(field, field.options.children[selectedIndex]);
+                } else if (event.key === "Escape") {
+                    closeAirportSuggestions(field);
+                }
+            });
+
+            field.options.addEventListener("pointerdown", function (event) {
+                var option = event.target.closest('[role="option"]');
+                if (option && field.options.contains(option)) {
+                    event.preventDefault();
+                    chooseAirport(field, option);
+                }
+            });
+
+            field.input.addEventListener("blur", function () {
+                window.setTimeout(function () {
+                    closeAirportSuggestions(field);
+                }, 0);
+            });
+        });
+
+        document.addEventListener("pointerdown", function (event) {
+            airportFields.forEach(function (field) {
+                if (!field.wrapper.contains(event.target)) {
+                    closeAirportSuggestions(field);
+                }
             });
         });
 

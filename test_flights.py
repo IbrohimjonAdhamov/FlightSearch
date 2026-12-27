@@ -68,8 +68,9 @@ class FlightSearchTests(unittest.TestCase):
             response.data.index(b'class="traveler-box"'),
             response.data.index(b'name="sort_by"'),
         )
-        self.assertIn(b'list="origin-airports"', response.data)
-        self.assertIn(b'list="destination-airports"', response.data)
+        self.assertIn(b'aria-controls="origin-suggestions"', response.data)
+        self.assertIn(b'aria-controls="destination-suggestions"', response.data)
+        self.assertIn(b'role="listbox"', response.data)
         for name in (
             b"name=\"cabin_class\"",
             b"name=\"adults\"",
