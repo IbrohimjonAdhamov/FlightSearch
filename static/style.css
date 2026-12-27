@@ -548,7 +548,7 @@ a {
     background-color: #526579;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 840px) {
     .search-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
